@@ -1,20 +1,19 @@
 // Bab: fi'il amr dan larangan, fi'il mudhari' manshub dan majzum.
-import { A, P, S, G, KOSONG, soalan, lbl, tukar, jadual, senarai, pick, shuffle, ambil, DIRI_BIL, NAMA_BIL, sebut, sebutMs, besarkan, kecilkan, milik, mudhari, amr, hujung, pangkal, DHAMIR, MAKSUD_DIRI, buang } from '../bina.js';
-import { SALIM, ORANG, KERJA, kerja, BAIK } from '../kata.js';
+import { A, P, S, G, KOSONG, soalan, lbl, tukar, jadual, pick, shuffle, ambil, DIRI_BIL, NAMA_BIL, sebut, sebutMs, besarkan, kecilkan, milik, mudhari, amr, hujung, pangkal, DHAMIR, buang } from '../bina.js';
+import { ORANG, KERJA, kerja, BAIK } from '../kata.js';
 
 const W = (k, n = 1) => A(hujung(k, n));
 const ANDA = ['anta', 'antumaL', 'antum', 'anti', 'antumaP', 'antunna'];
-const SERU = { anta: [['يَا مُحَمَّدُ', 'Wahai Muhammad'], ['يَا وَلَدُ', 'Wahai budak lelaki'], ['يَا طَالِبُ', 'Wahai pelajar']], anti: [['يَا فَاطِمَةُ', 'Wahai Fatimah'], ['يَا بِنْتُ', 'Wahai budak perempuan'], ['يَا طَالِبَةُ', 'Wahai pelajar perempuan']], antumaL: [['يَا وَلَدَانِ', 'Wahai dua budak lelaki'], ['يَا طَالِبَانِ', 'Wahai dua pelajar']], antumaP: [['يَا بِنْتَانِ', 'Wahai dua budak perempuan'], ['يَا طَالِبَتَانِ', 'Wahai dua pelajar perempuan']], antum: [['يَا أَوْلَادُ', 'Wahai budak-budak'], ['يَا طُلَّابُ', 'Wahai para pelajar'], ['يَا مُسْلِمُونَ', 'Wahai orang Islam']], antunna: [['يَا بَنَاتُ', 'Wahai budak-budak perempuan'], ['يَا طَالِبَاتُ', 'Wahai para pelajar perempuan']] };
+const SERU = { anta: [['يَا مُحَمَّدُ', 'Wahai Muhammad'], ['يَا وَلَدُ', 'Wahai budak lelaki'], ['يَا طَالِبُ', 'Wahai pelajar']], anti: [['يَا فَاطِمَةُ', 'Wahai Fatimah'], ['يَا بِنْتُ', 'Wahai budak perempuan'], ['يَا طَالِبَةُ', 'Wahai pelajar perempuan']], antumaL: [['يَا وَلَدَانِ', 'Wahai dua budak lelaki'], ['يَا طَالِبَانِ', 'Wahai dua pelajar']], antumaP: [['يَا بِنْتَانِ', 'Wahai dua budak perempuan'], ['يَا طَالِبَتَانِ', 'Wahai dua pelajar perempuan']], antum: [['يَا أَوْلَادُ', 'Wahai budak-budak'], ['يَا طُلَّابُ', 'Wahai para pelajar'], ['يَا مُسْلِمُونَ', 'Wahai orang Islam']], antunna: [['يَا بَنَاتُ', 'Wahai budak-budak perempuan'], ['يَا طَالِبَاتُ', 'Wahai para pelajar perempuan']] };
 const SIAPA = { anta: 'seorang lelaki', anti: 'seorang perempuan', antumaL: 'dua orang', antumaP: 'dua orang', antum: 'ramai lelaki', antunna: 'ramai perempuan' };
 // [fi'il, pelengkap, terjemahan suruhan]. Pelengkap bertanda * ialah benda milik orang yang disuruh.
-const SURUH = [['نَظَّفَ', 'غُرْفَة*', 'bersihkan bilik anda'], ['رَتَّبَ', 'كُتُب*', 'susun buku-buku anda'], ['رَاجَعَ', 'دُرُوس*', 'ulang kaji pelajaran anda'], ['أَحْضَرَ', 'كِتَاب*', 'bawa buku anda'], ['اِسْتَخْدَمَ', 'قَلَم*', 'gunakan pen anda'], ['اِحْتَرَمَ', 'مُعَلِّم*', 'hormati guru anda'], ['سَاعَدَ', 'صَدِيق*', 'bantu kawan anda'], ['أَغْلَقَ', 'هَاتِف*', 'tutup telefon anda'], ['غَسَلَ', 'ثَوْب*', 'basuh baju anda'], ['اِنْتَظَرَ', 'صَدِيق*', 'tunggu kawan anda'],
-  ['ذَهَبَ', 'إِلَى المَسْجِدِ', 'pergi ke masjid'], ['جَلَسَ', 'فِي القَاعَةِ', 'duduk di dalam dewan'], ['اِسْتَمَعَ', 'إِلَى النَّصِيحَةِ', 'dengar nasihat itu'], ['حَافَظَ', 'عَلَى الصِّحَّةِ', 'jaga kesihatan'], ['اِبْتَعَدَ', 'عَنِ الكَسَلِ', 'jauhi kemalasan'], ['اِجْتَهَدَ', 'فِي العَمَلِ', 'bersungguh-sungguh dalam kerja'], ['تَكَلَّمَ', 'بِأَدَبٍ', 'bercakap dengan sopan'], ['اِشْتَرَكَ', 'فِي النَّشَاطِ', 'sertai aktiviti itu'], ['كَتَبَ', 'رِسَالَةً', 'tulis sepucuk surat'], ['بَحَثَ', 'عَنِ الكِتَابِ', 'cari buku itu']];
-const LARANG = [['لَعِبَ', 'فِي الشَّارِعِ', 'bermain di jalan'], ['خَرَجَ', 'مِنَ الفَصْلِ', 'keluar dari bilik darjah'], ['شَرِبَ', 'مَاءً بَارِدًا', 'minum air sejuk'], ['تَكَلَّمَ', 'بِصَوْتٍ عَالٍ', 'bercakap dengan suara kuat'], ['جَلَسَ', 'عَلَى الأَرْضِ', 'duduk di atas lantai'], ['اِسْتَخْدَمَ', 'هَاتِف*', 'gunakan telefon anda'], ['سَافَرَ', 'فِي اللَّيْلِ', 'mengembara pada waktu malam'], ['رَكِبَ', 'دَرَّاجَةً قَدِيمَةً', 'menaiki basikal lama'], ['غَسَلَ', 'سَيَّارَة*', 'basuh kereta anda'], ['أَغْلَقَ', 'نَافِذَة*', 'tutup tingkap anda'], ['نَظَرَ', 'إِلَى الشَّمْسِ', 'melihat matahari'], ['اِبْتَعَدَ', 'عَنْ أُسْرَة*', 'menjauhi keluarga anda']];
+const SURUH = [['نَظَّفَ', 'غُرْفَة*', 'bersihkan bilik anda'], ['رَتَّبَ', 'كُتُب*', 'susun buku-buku anda'], ['رَاجَعَ', 'دُرُوس*', 'ulang kaji pelajaran anda'], ['أَحْضَرَ', 'كِتَاب*', 'bawa buku anda'], ['اِسْتَخْدَمَ', 'قَلَم*', 'gunakan pen anda'], ['اِحْتَرَمَ', 'مُعَلِّم*', 'hormati guru anda'], ['سَاعَدَ', 'صَدِيق*', 'bantu kawan anda'], ['أَغْلَقَ', 'هَاتِف*', 'tutup telefon anda'], ['غَسَلَ', 'ثَوْب*', 'basuh baju anda'], ['اِنْتَظَرَ', 'صَدِيق*', 'tunggu kawan anda'],
+  ['ذَهَبَ', 'إِلَى المَسْجِدِ', 'pergi ke masjid'], ['جَلَسَ', 'فِي القَاعَةِ', 'duduk di dalam dewan'], ['اِسْتَمَعَ', 'إِلَى النَّصِيحَةِ', 'dengar nasihat itu'], ['حَافَظَ', 'عَلَى الصِّحَّةِ', 'jaga kesihatan'], ['اِبْتَعَدَ', 'عَنِ الكَسَلِ', 'jauhi kemalasan'], ['اِجْتَهَدَ', 'فِي العَمَلِ', 'bersungguh-sungguh dalam kerja'], ['تَكَلَّمَ', 'بِأَدَبٍ', 'bercakap dengan sopan'], ['اِشْتَرَكَ', 'فِي النَّشَاطِ', 'sertai aktiviti itu'], ['كَتَبَ', 'رِسَالَةً', 'tulis sepucuk surat'], ['بَحَثَ', 'عَنِ الكِتَابِ', 'cari buku itu']];
+const LARANG = [['لَعِبَ', 'فِي الشَّارِعِ', 'bermain di jalan'], ['خَرَجَ', 'مِنَ الفَصْلِ', 'keluar dari bilik darjah'], ['شَرِبَ', 'مَاءً بَارِدًا', 'minum air sejuk'], ['تَكَلَّمَ', 'بِصَوْتٍ عَالٍ', 'bercakap dengan suara kuat'], ['جَلَسَ', 'عَلَى الأَرْضِ', 'duduk di atas lantai'], ['اِسْتَخْدَمَ', 'هَاتِف*', 'gunakan telefon anda'], ['سَافَرَ', 'فِي اللَّيْلِ', 'mengembara pada waktu malam'], ['رَكِبَ', 'دَرَّاجَةً قَدِيمَةً', 'menaiki basikal lama'], ['غَسَلَ', 'سَيَّارَة*', 'basuh kereta anda'], ['أَغْلَقَ', 'نَافِذَة*', 'tutup tingkap anda'], ['نَظَرَ', 'إِلَى الشَّمْسِ', 'melihat matahari'], ['اِبْتَعَدَ', 'عَنْ أُسْرَة*', 'menjauhi keluarga anda']];
 const lengkap = (o, d) => o.endsWith('*') ? o.split(' ').map(x => x.endsWith('*') ? milik(x.slice(0, -1), d, o.includes(' ') ? 'j' : 'n') : x).join(' ') : o;
 const JADUAL_AMR = v => jadual(null, ...['anta', 'anti', 'antumaL', 'antum', 'antunna'].map(d => [DHAMIR[d], amr(v, d)]));
 
 // ---------- alat nashab dan jazam ----------
-const NASHAB = [['أَنْ', 'untuk, supaya'], ['لَنْ', 'tidak akan'], ['كَيْ', 'supaya'], ['حَتَّى', 'sehingga, supaya']];
 const TUJUAN = [['المَكْتَبَةِ', 'perpustakaan', 'بَحَثَ'], ['المَلْعَبِ', 'padang', 'شَاهَدَ'], ['الجَامِعَةِ', 'universiti', 'دَرَسَ'], ['المَسْجِدِ', 'masjid', 'حَفِظَ'], ['المَدِينَةِ', 'bandar', 'شَارَكَ'], ['القَاعَةِ', 'dewan', 'اِسْتَقْبَلَ'], ['البَيْتِ', 'rumah', 'رَاجَعَ']];
 const DIA = ['l1', 'l2', 'lR', 'p1', 'p2', 'pR'], LAZIM = KERJA.filter(v => !v.r);
 const NAFI = LAZIM.filter(v => !BAIK.has(v.k));
@@ -24,13 +23,13 @@ const ekor = k => /[او]$/.test(k) || /نَ$/.test(k) ? 2 : 1;
 const lain3 = (v, d, a) => [...new Set([mudhari(v, d), mudhari(v, d, 'manshub'), mudhari(v, d, 'majzum'), ...shuffle(['huwa', 'humaL', 'hum', 'hiya', 'hunna']).map(x => mudhari(v, x, 'manshub'))])].filter(x => x !== a).slice(0, 3);
 
 export default [{
-  id: 'amr', n: 'Suruhan dan larangan', ar: 'فِعْلُ الأَمْرِ وَالنَّهْيُ', aras: 2, kira: { a1: 13 },
+  id: 'amr', n: 'Suruhan dan larangan', ar: 'فِعْلُ الأَمْرِ وَالنَّهْيُ', aras: 2, kira: { a1: 13 },
   apa: 'Tulislah, dan jangan tulis',
   kunci: ['Amr dibina daripada mudhari\': buang huruf depan, matikan hujung.', 'Hujung amr ikut orang yang disuruh.', `Larangan: ${A('لَا')} + mudhari' majzum.`],
   jerat: `Selepas ${A('لَا')} larangan, nun dibuang: ${A('لَا تَلْعَبُوا')}, bukan ${A('لَا تَلْعَبُونَ')}.`,
   corak: [[lbl(['اُكْتُبْ', 'amr', 'jadi'], ['يَا طَالِبُ', 'orang yang disuruh', 'nyala']), 'Suruhan'], [lbl(['لَا', 'jangan', 'nyala'], ['تَكْتُبْ', 'mudhari\' majzum', 'jadi']), 'Larangan']],
   kad: [
-    P('Suruhan kepada seorang', 'Untuk menyuruh seorang lelaki, hujung fi\'il amr bersukun.', lbl([hujung('اِجْلِسْ'), 'duduklah'], [hujung('اِفْتَحْ'), 'bukalah'], [hujung('نَظِّفْ'), 'bersihkanlah'])),
+    P('Suruhan kepada seorang', 'Untuk menyuruh seorang lelaki, hujung fi\'il amr bersukun.', lbl([hujung('اِجْلِسْ'), 'duduklah'], [hujung('اِفْتَحْ'), 'bukalah'], [hujung('نَظِّفْ'), 'bersihkanlah'])),
     P('Hujung ikut orang yang disuruh', 'Perempuan, dua orang dan ramai ada hujung masing-masing.', jadual(['Siapa', 'Amr'], ['seorang lelaki', W('اُكْتُبْ')], ['seorang perempuan', W('اُكْتُبِي')], ['dua orang', W('اُكْتُبَا')], ['ramai lelaki', W('اُكْتُبُوا', 2)], ['ramai perempuan', W('اُكْتُبْنَ')])),
     S(`Pilih fi'il amr yang sesuai.${A(`${KOSONG} إِلَى المَسْجِدِ يَا فَاطِمَةُ`, 'besar')}`, [A('اِذْهَبِي'), A('اِذْهَبْ'), A('اِذْهَبُوا')], 'Fatimah seorang perempuan. Hujungnya ya.'),
     P('Cara bina amr', '1. Ambil mudhari\'.<br>2. Buang huruf depan.<br>3. Matikan huruf akhir.<br>4. Jika huruf pertama sukun, tambah alif di depan supaya boleh dibaca.', tukar('يَجْلِسُ', 'جْلِسْ', 'اِجْلِسْ')),
@@ -38,7 +37,7 @@ export default [{
     P(`Wazan ${A('أَفْعَلَ')} guna hamzah`, `Fi'il seperti ${A('أَرْسَلَ')} dan ${A('أَغْلَقَ')} ada hamzah berbaris fathah pada amrnya. Jangan tinggalkan hamzah itu.`, lbl([pangkal('أَرْسِلْ'), 'hantarlah'], [pangkal('أَغْلِقْ'), 'tutuplah'])),
     S(`Pilih fi'il amr yang sesuai.${A(`${KOSONG} يَا أَوْلَادُ`, 'besar')}`, [A('اِجْتَهِدُوا'), A('اِجْتَهَدُوا'), A('اِجْتَهِدْنَ')], 'Ramai lelaki, jadi waw dan alif. Huruf ha berkasrah kerana suruhan.'),
     P('Larangan', `Letak ${A('لَا')} di depan mudhari', kemudian majzumkan. Hujungnya sama seperti amr.`, jadual(['Siapa', 'Larangan'], ['seorang lelaki', A('لَا ' + hujung('تَلْعَبْ'))], ['seorang perempuan', A('لَا ' + hujung('تَلْعَبِي'))], ['ramai lelaki', A('لَا ' + hujung('تَلْعَبُوا', 2))], ['ramai perempuan', A('لَا ' + hujung('تَلْعَبْنَ'))])),
-    S(`Pilih yang betul.${A(`لَا ${KOSONG} البَابَ يَا طُلَّابُ`, 'besar')}`, [A('تَفْتَحُوا'), A('تَفْتَحُونَ'), A('اِفْتَحُوا')], `Selepas ${A('لَا')} larangan, buang nun.`),
+    S(`Pilih yang betul.${A(`لَا ${KOSONG} البَابَ يَا طُلَّابُ`, 'besar')}`, [A('تَفْتَحُوا'), A('تَفْتَحُونَ'), A('اِفْتَحُوا')], `Selepas ${A('لَا')} larangan, buang nun.`),
   ],
   kamus: [['amr', 'Fi\'il suruhan.'], ['nahyi', 'Larangan: لَا + mudhari\' majzum.'], ['munada', 'Orang yang diseru selepas يَا.']],
   nota: [
@@ -71,22 +70,22 @@ export default [{
 }, {
   id: 'mudhari', n: 'Mudhari\' manshub dan majzum', ar: 'نَصْبُ المُضَارِعِ وَجَزْمُهُ', aras: 2, kira: { a1: 14, a2: 6, d: 4 },
   apa: `Selepas ${A('لَنْ، أَنْ، كَيْ، لَمْ')}, hujung fi'il berubah`,
-  kunci: [`${A('أَنْ، لَنْ، كَيْ، حَتَّى، لِـ')}: manshub, tanda fathah.`, `${A('لَمْ')} dan ${A('لَا')} larangan: majzum, tanda sukun.`, 'Bentuk yang ada nun: buang nun. Kecuali ramai perempuan.'],
+  kunci: [`${A('أَنْ، لَنْ، كَيْ، حَتَّى، لِـ')}: manshub, tanda fathah.`, `${A('لَمْ')} dan ${A('لَا')} larangan: majzum, tanda sukun.`, 'Bentuk yang ada nun: buang nun. Kecuali ramai perempuan.'],
   jerat: `${A('لَمْ يَذْهَبُونَ')} silap. Buang nun dan tambah alif: ${A('لَمْ يَذْهَبُوا')}.`,
   corak: [[lbl(['لَنْ', 'alat', 'nyala'], [hujung('يَكْتُبَ'), 'fathah']), 'Manshub'], [lbl(['لَمْ', 'alat', 'nyala'], [hujung('يَكْتُبْ'), 'sukun']), 'Majzum'], [lbl(['لَنْ، لَمْ', 'alat', 'nyala'], [hujung('يَكْتُبُوا', 1), 'nun dibuang']), 'Lima fi\'il']],
   kad: [
     P('Asalnya dhammah', 'Fi\'il mudhari\' yang bersendirian berakhir dengan dhammah. Ia dipanggil marfu\'.', lbl([hujung('يَكْتُبُ'), 'marfu\''])),
-    P('Alat yang memberi fathah', 'Lima perkataan ini membuat mudhari\' selepasnya <b>manshub</b>: hujungnya fathah.', jadual(null, ['أَنْ', 'untuk, supaya'], ['لَنْ', 'tidak akan'], ['كَيْ', 'supaya'], ['حَتَّى', 'sehingga, supaya'], ['لِـ', 'untuk'])),
+    P('Alat yang memberi fathah', 'Lima perkataan ini membuat mudhari\' selepasnya <b>manshub</b>: hujungnya fathah.', jadual(null, ['أَنْ', 'untuk, supaya'], ['لَنْ', 'tidak akan'], ['كَيْ', 'supaya'], ['حَتَّى', 'sehingga, supaya'], ['لِـ', 'untuk'])),
     S(`Pilih yang betul.${A(`لَنْ ${KOSONG} الوَلَدُ`, 'besar')}`, [A('يَلْعَبَ'), A('يَلْعَبُ'), A('يَلْعَبْ')], `${A('لَنْ')} memberi fathah.`),
     P('Alat yang memberi sukun', `${A('لَمْ')} bermaksud "tidak" untuk masa lepas. Ia membuat mudhari' <b>majzum</b>: hujungnya sukun.`, lbl(['لَمْ', 'tidak', 'nyala'], [hujung('يَكْتُبْ'), 'majzum'], ['أَحْمَدُ', 'Ahmad'])),
-    S(`Pilih yang betul.${A(`الطَّالِبُ لَمْ ${KOSONG} إِلَى المَدْرَسَةِ`, 'besar')}`, [A('يَذْهَبْ'), A('يَذْهَبُ'), A('ذَهَبَ')], `${A('لَمْ')} diikuti mudhari' yang bersukun, walaupun maksudnya masa lepas.`),
+    S(`Pilih yang betul.${A(`الطَّالِبُ لَمْ ${KOSONG} إِلَى المَدْرَسَةِ`, 'besar')}`, [A('يَذْهَبْ'), A('يَذْهَبُ'), A('ذَهَبَ')], `${A('لَمْ')} diikuti mudhari' yang bersukun, walaupun maksudnya masa lepas.`),
     P('Lima fi\'il yang ada nun', 'Bentuk dua orang, ramai lelaki dan "anda perempuan" berakhir dengan nun. Bila manshub atau majzum, nun itu dibuang.', jadual(['Marfu\'', 'Manshub, majzum'], ['يَكْتُبُونَ', W('يَكْتُبُوا', 2)], ['يَكْتُبَانِ', W('يَكْتُبَا')], ['تَكْتُبِينَ', W('تَكْتُبِي')])),
-    S(`Pilih yang betul.${A(`يُرِيدُ الطُّلَّابُ أَنْ ${KOSONG}`, 'besar')}`, [A('يَنْجَحُوا'), A('يَنْجَحُونَ'), A('يَنْجَحُ')], `${A('أَنْ')} membuang nun. Tambah alif selepas waw.`),
+    S(`Pilih yang betul.${A(`يُرِيدُ الطُّلَّابُ أَنْ ${KOSONG}`, 'besar')}`, [A('يَنْجَحُوا'), A('يَنْجَحُونَ'), A('يَنْجَحُ')], `${A('أَنْ')} membuang nun. Tambah alif selepas waw.`),
     P('Yang tidak berubah', 'Nun ramai perempuan tidak pernah dibuang.', lbl(['لَنْ', ''], ['يَكْتُبْنَ', 'kekal', 'nyala'], ['لَمْ', ''], ['يَكْتُبْنَ', 'kekal', 'nyala'])),
   ],
   kamus: [['manshub (fi\'il)', 'Mudhari\' selepas أَنْ dan kawan-kawannya. Tandanya fathah atau buang nun.'], ['majzum', 'Mudhari\' selepas لَمْ atau لَا larangan. Tandanya sukun atau buang nun.'], ['af\'al khamsah', 'Lima bentuk mudhari\' yang berakhir dengan nun: dua orang (2 bentuk), ramai lelaki (2 bentuk), anda perempuan.']],
   nota: [
-    { h: `${A('أَنْ، لَنْ، كَيْ، حَتَّى، لِـ')}: fathah.`, c: `${A('أُرِيدُ أَنْ أَذْهَبَ')}: saya ingin pergi.`, g: ['mudhari-nashab', 'mudhari-tiga', 'mudhari-tujuan'] },
+    { h: `${A('أَنْ، لَنْ، كَيْ، حَتَّى، لِـ')}: fathah.`, c: `${A('أُرِيدُ أَنْ أَذْهَبَ')}: saya ingin pergi.`, g: ['mudhari-nashab', 'mudhari-tiga', 'mudhari-tujuan'] },
     { h: `${A('لَمْ')}: sukun.`, c: `${A('لَمْ أَذْهَبْ')}: saya tidak pergi.`, g: ['mudhari-jazam', 'mudhari-tiga', 'mudhari-alat'] },
     { h: 'Buang nun pada lima fi\'il.', c: `${A('لَنْ يَذْهَبُوا، لَمْ يَذْهَبَا، لَمْ تَذْهَبِي')}`, g: ['mudhari-silap', 'mudhari-nashab', 'mudhari-jazam'], awas: 1 },
   ],

@@ -5,10 +5,10 @@ import { FATHAH as F, KASRAH as K, DHAMMAH as D, SUKUN as S, SHADDAH as W, FATHA
 // ---------- wazan ----------
 // k madhi, y mudhari', d masdar, f ism fa'il, u ism maf'ul, kp madhi majhul, yp mudhari' majhul
 export const BAB = {
-  2: { k: 'فَعَّلَ', y: 'يُفَعِّلُ', d: 'تَفْعِيل', f: 'مُفَعِّل', u: 'مُفَعَّل', kp: 'فُعِّلَ', yp: 'يُفَعَّلُ' },
+  2: { k: 'فَعَّلَ', y: 'يُفَعِّلُ', d: 'تَفْعِيل', f: 'مُفَعِّل', u: 'مُفَعَّل', kp: 'فُعِّلَ', yp: 'يُفَعَّلُ' },
   3: { k: 'فَاعَلَ', y: 'يُفَاعِلُ', d: 'مُفَاعَلَة', f: 'مُفَاعِل', u: 'مُفَاعَل', kp: 'فُوعِلَ', yp: 'يُفَاعَلُ' },
   4: { k: 'أَفْعَلَ', y: 'يُفْعِلُ', d: 'إِفْعَال', f: 'مُفْعِل', u: 'مُفْعَل', kp: 'أُفْعِلَ', yp: 'يُفْعَلُ' },
-  5: { k: 'تَفَعَّلَ', y: 'يَتَفَعَّلُ', d: 'تَفَعُّل', f: 'مُتَفَعِّل', u: 'مُتَفَعَّل', kp: 'تُفُعِّلَ', yp: 'يُتَفَعَّلُ' },
+  5: { k: 'تَفَعَّلَ', y: 'يَتَفَعَّلُ', d: 'تَفَعُّل', f: 'مُتَفَعِّل', u: 'مُتَفَعَّل', kp: 'تُفُعِّلَ', yp: 'يُتَفَعَّلُ' },
   6: { k: 'تَفَاعَلَ', y: 'يَتَفَاعَلُ', d: 'تَفَاعُل', f: 'مُتَفَاعِل', u: 'مُتَفَاعَل', kp: 'تُفُوعِلَ', yp: 'يُتَفَاعَلُ' },
   7: { k: 'اِنْفَعَلَ', y: 'يَنْفَعِلُ', d: 'اِنْفِعَال', f: 'مُنْفَعِل', u: 'مُنْفَعَل', kp: 'اُنْفُعِلَ', yp: 'يُنْفَعَلُ' },
   8: { k: 'اِفْتَعَلَ', y: 'يَفْتَعِلُ', d: 'اِفْتِعَال', f: 'مُفْتَعِل', u: 'مُفْتَعَل', kp: 'اُفْتُعِلَ', yp: 'يُفْتَعَلُ' },
@@ -18,7 +18,7 @@ export const isiWazan = (wazan, akar) => { const [a, b, c] = [...akar]; return w
 
 // ---------- fi'il ----------
 export const DIRI = ['huwa', 'humaL', 'hum', 'hiya', 'humaP', 'hunna', 'anta', 'antumaL', 'antum', 'anti', 'antumaP', 'antunna', 'ana', 'nahnu'];
-export const DHAMIR = { huwa: 'هُوَ', humaL: 'هُمَا', hum: 'هُمْ', hiya: 'هِيَ', humaP: 'هُمَا', hunna: 'هُنَّ', anta: 'أَنْتَ', antumaL: 'أَنْتُمَا', antum: 'أَنْتُمْ', anti: 'أَنْتِ', antumaP: 'أَنْتُمَا', antunna: 'أَنْتُنَّ', ana: 'أَنَا', nahnu: 'نَحْنُ' };
+export const DHAMIR = { huwa: 'هُوَ', humaL: 'هُمَا', hum: 'هُمْ', hiya: 'هِيَ', humaP: 'هُمَا', hunna: 'هُنَّ', anta: 'أَنْتَ', antumaL: 'أَنْتُمَا', antum: 'أَنْتُمْ', anti: 'أَنْتِ', antumaP: 'أَنْتُمَا', antunna: 'أَنْتُنَّ', ana: 'أَنَا', nahnu: 'نَحْنُ' };
 export const MAKSUD_DIRI = { huwa: 'dia (seorang lelaki)', humaL: 'mereka berdua (lelaki)', hum: 'mereka (ramai lelaki)', hiya: 'dia (seorang perempuan)', humaP: 'mereka berdua (perempuan)', hunna: 'mereka (ramai perempuan)', anta: 'anda (seorang lelaki)', antumaL: 'anda berdua', antum: 'anda semua (ramai lelaki)', anti: 'anda (seorang perempuan)', antumaP: 'anda berdua', antunna: 'anda semua (ramai perempuan)', ana: 'saya', nahnu: 'kami atau kita' };
 const HUJUNG = {
   madhi: [F, F + 'ا', D + 'وا', F + 'ت' + S, F + 'ت' + F + 'ا', S + 'ن' + F, S + 'ت' + F, S + 'ت' + D + 'م' + F + 'ا', S + 'ت' + D + 'م' + S, S + 'ت' + K, S + 'ت' + D + 'م' + F + 'ا', S + 'ت' + D + 'ن' + W + F, S + 'ت' + D, S + 'ن' + F + 'ا'],

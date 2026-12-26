@@ -23,6 +23,8 @@ export const lajur = (...B) => `<span class="lajur">${B.map(b => `<span>${b}</sp
 // Jadual kecil. Sel yang mengandungi Arab dibalut sendiri.
 const sel = c => adaArab(String(c)) && !String(c).includes('<') ? A(c) : c;
 export const jadual = (kepala, ...B) => `<table class="jad">${kepala ? `<thead><tr>${kepala.map(c => `<th>${sel(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${B.map(b => `<tr>${b.map(c => `<td>${sel(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// Petikan bacaan. Setiap ayat boleh diketuk untuk melihat terjemahannya. L: [[arab, melayu, penutur?], …]
+export const petik = (L, kelas = '') => `<span class="petik${kelas ? ' ' + kelas : ''}" lang="ar" dir="rtl">${L.map(([a, m, siapa], i) => `${siapa ? `${i ? '<br>' : ''}<b class="siapa">${siapa}:</b> ` : i ? ' ' : ''}<span class="ay" role="button" tabindex="0" data-ms="${m.replace(/"/g, '&quot;')}">${a}</span>`).join('')}</span>`;
 export const senarai = (...B) => `<ul class="contoh">${B.map(([a, m]) => `<li>${A(a)}<span>${m}</span></li>`).join('')}</ul>`;
 
 // ---------- orang mengikut jantina dan bilangan ----------
@@ -51,7 +53,7 @@ export const sebutMs = (o, j, sifat = '') => besarkan(`${j[1] === '1' ? '' : j[1
 const RANGKA = {
   r: [['نَجَحَ', 'نَجَحَتْ', 'فِي الِامْتِحَانِ', s => `${s} berjaya dalam peperiksaan.`], ['حَضَرَ', 'حَضَرَتْ', 'إِلَى القَاعَةِ', s => `${s} hadir ke dewan.`], ['رَجَعَ', 'رَجَعَتْ', 'مِنَ المَدِينَةِ', s => `${s} pulang dari bandar.`]],
   n: [['شَكَرَ المُدِيرُ', 0, 'فِي الحَفْلَةِ', s => `Pengetua berterima kasih kepada ${s} di majlis.`], ['شَاهَدْتُ', 0, 'فِي المَكْتَبَةِ', s => `Saya melihat ${s} di perpustakaan.`], ['سَاعَدْتُ', 0, 'فِي العَمَلِ', s => `Saya membantu ${s} dalam kerja.`]],
-  j: [['سَلَّمْتُ عَلَى', 0, 'فِي المَسْجِدِ', s => `Saya memberi salam kepada ${s} di masjid.`], ['أَرْسَلْتُ الهَدِيَّةَ إِلَى', 0, 'فِي المَسَاءِ', s => `Saya menghantar hadiah kepada ${s} pada waktu petang.`], ['نَظَرْتُ إِلَى', 0, 'فِي القَاعَةِ', s => `Saya melihat ${s} di dalam dewan.`]],
+  j: [['سَلَّمْتُ عَلَى', 0, 'فِي المَسْجِدِ', s => `Saya memberi salam kepada ${s} di masjid.`], ['أَرْسَلْتُ الهَدِيَّةَ إِلَى', 0, 'فِي المَسَاءِ', s => `Saya menghantar hadiah kepada ${s} pada waktu petang.`], ['نَظَرْتُ إِلَى', 0, 'فِي القَاعَةِ', s => `Saya melihat ${s} di dalam dewan.`]],
 };
 export const SEBAB_KES = { r: 'Ia pembuat (fa\'il), jadi marfu\'', n: 'Ia yang dikenakan kerja (maf\'ul bih), jadi manshub', j: 'Ia datang selepas huruf jar, jadi majrur' };
 export const rangka = (kes, j) => { const [l, p, ekor, ms] = RANGKA[kes][Math.floor(rnd() * 3)]; return { depan: p && j[0] === 'p' ? p : l, ekor, ms: s => ms(kes === 'r' ? s : kecilkan(s)) }; };
@@ -64,7 +66,7 @@ export const jarkan = (h, n) => h === 'لِ' && n.startsWith('ال') ? 'لِ' + 
 export const paparJar = h => h.length === 2 ? h + 'ـ' : h;
 
 // ---------- pemilik ----------
-export const SAMBUNG = { huwa: 'هُ', humaL: 'هُمَا', hum: 'هُمْ', hiya: 'هَا', humaP: 'هُمَا', hunna: 'هُنَّ', anta: 'كَ', antumaL: 'كُمَا', antum: 'كُمْ', anti: 'كِ', antumaP: 'كُمَا', antunna: 'كُنَّ', ana: 'ي', nahnu: 'نَا' };
+export const SAMBUNG = { huwa: 'هُ', humaL: 'هُمَا', hum: 'هُمْ', hiya: 'هَا', humaP: 'هُمَا', hunna: 'هُنَّ', anta: 'كَ', antumaL: 'كُمَا', antum: 'كُمْ', anti: 'كِ', antumaP: 'كُمَا', antunna: 'كُنَّ', ana: 'ي', nahnu: 'نَا' };
 export const milik = (s, d, kes = 'r') => { const t = s.replace(/ة$/, 'ت'); return d === 'ana' ? t + '\u0650ي' : t + { r: '\u064f', n: '\u064e', j: '\u0650' }[kes] + (kes === 'j' ? SAMBUNG[d].replace(/^ه\u064f/, 'ه\u0650') : SAMBUNG[d]); };
 
 // Bentuk sifat ikut bilangan

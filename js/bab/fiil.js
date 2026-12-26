@@ -13,26 +13,26 @@ export default [{
   id: 'fiil', n: 'Fi\'il dan fa\'il', ar: 'الفِعْلُ وَالفَاعِلُ', aras: 1, kira: { a1: 26, a2: 2, d: 4 },
   apa: 'Padankan kata kerja dengan orang yang membuatnya',
   kunci: ['Fi\'il di depan: sentiasa bentuk seorang. Pilih ya atau ta sahaja.', 'Pembuat di depan: fi\'il ikut jantina dan bilangan.', 'Fa\'il marfu\' (dhammah), maf\'ul bih manshub (fathah).'],
-  jerat: `${A('يَذْهَبُونَ الطُّلَّابُ')} silap. Bila fi'il di depan, buang tanda ramai: ${A('يَذْهَبُ الطُّلَّابُ')}.`,
+  jerat: `${A('يَذْهَبُونَ الطُّلَّابُ')} silap. Bila fi'il di depan, buang tanda ramai: ${A('يَذْهَبُ الطُّلَّابُ')}.`,
   corak: [[lbl(['فِعْلٌ', 'bentuk seorang', 'nyala'], ['فَاعِلٌ', 'dhammah'], ['مَفْعُولٌ بِهِ', 'fathah']), 'Fi\'il di depan'], [lbl(['فَاعِلُ الكِتَابَةِ', 'pembuat'], ['فِعْلٌ', 'ikut jantina dan bilangan', 'nyala']), 'Pembuat di depan']],
   kad: [
-    P('Ayat bermula dengan kata kerja', 'Ayat Arab biasanya bermula dengan <b>fi\'il</b>, iaitu kata kerja. Selepas itu barulah <b>fa\'il</b>, iaitu orang yang membuatnya.', lbl(['يَكْتُبُ', 'menulis', 'nyala'], ['الطَّالِبُ', 'pelajar itu'], ['الدَّرْسَ', 'pelajaran'])),
-    P('Tengok baris huruf akhir', 'Fa\'il berakhir dengan dhammah. Benda yang dibuat dipanggil <b>maf\'ul bih</b>, dan ia berakhir dengan fathah. Baris inilah yang memberitahu siapa buat apa.', lbl(['يَكْتُبُ', 'fi\'il'], [hujung('الطَّالِبُ'), 'fa\'il'], [hujung('الدَّرْسَ'), 'maf\'ul bih'])),
-    S(`Siapa yang membantu dalam ayat ini?${A('يُسَاعِدُ الوَلَدُ الأُمَّ', 'besar')}`, ['Anak lelaki', 'Ibu'], `${A('الوَلَدُ')} berakhir dengan dhammah, jadi dialah pembuatnya.`),
-    P('Lelaki guna ya, perempuan guna ta', 'Untuk kerja yang sedang atau akan dibuat, huruf pertama fi\'il memberitahu jantina pembuatnya.', lajur(lbl([pangkal('يَكْتُبُ'), 'dia menulis'], ['الطَّالِبُ', 'lelaki']), lbl([pangkal('تَكْتُبُ'), 'dia menulis'], ['الطَّالِبَةُ', 'perempuan']))),
-    P('Kerja yang sudah berlaku', `Untuk pembuat perempuan, tambah ta mati di hujung fi'il. Jika perkataan selepasnya ada ${A('ال')}, ta itu disebut dengan kasrah.`, lajur(lbl(['ذَهَبَ', 'sudah pergi'], ['الطَّالِبُ', 'lelaki']), lbl([hujung('ذَهَبَتِ'), 'sudah pergi'], ['الطَّالِبَةُ', 'perempuan']))),
-    S(`Pilih fi'il yang sesuai.${A(`${KOSONG} البِنْتُ الطَّعَامَ`, 'besar')}`, [A('تَطْبُخُ'), A('يَطْبُخُ')], `${A('البِنْتُ')} ialah anak perempuan. Mula dengan ta.`),
-    P('Ramai pun, fi\'il tetap satu', 'Ini peraturan yang paling kerap diuji. Bila fi\'il di <b>depan</b>, bentuknya sentiasa untuk seorang. Tidak kira pembuatnya dua orang atau ramai.', lajur(lbl(['يَكْتُبُ', '', 'nyala'], ['الطَّالِبُ', 'seorang']), lbl(['يَكْتُبُ', '', 'nyala'], ['الطَّالِبَانِ', 'dua orang']), lbl(['يَكْتُبُ', '', 'nyala'], ['الطُّلَّابُ', 'ramai']))),
-    S('Yang mana betul?', [A('يَلْعَبُ اللَّاعِبُونَ'), A('يَلْعَبُونَ اللَّاعِبُونَ')], 'Fi\'il di depan, jadi guna bentuk seorang.'),
-    P('Bila pembuat di depan', 'Sekarang terbalik. Pembuat disebut dahulu, jadi fi\'il selepasnya mesti menunjukkan jantina <b>dan</b> bilangan.', jadual(['Pembuat', 'Fi\'il'], ['الطَّالِبُ', hujungJ('يَكْتُبُ', 1)], ['الطَّالِبَانِ', hujungJ('يَكْتُبَانِ', 2)], ['الطُّلَّابُ', hujungJ('يَكْتُبُونَ', 2)], ['الطَّالِبَةُ', hujungJ('تَكْتُبُ', 1)], ['الطَّالِبَتَانِ', hujungJ('تَكْتُبَانِ', 2)], ['الطَّالِبَاتُ', hujungJ('يَكْتُبْنَ', 1)])),
-    S(`Pilih fi'il yang sesuai.${A(`المُعَلِّمُونَ ${KOSONG} فِي المَكْتَبِ`, 'besar')}`, [A('يَعْمَلُونَ'), A('يَعْمَلُ'), A('يَعْمَلْنَ')], 'Pembuat di depan dan ramai lelaki, jadi fi\'il berakhir dengan waw dan nun.'),
+    P('Ayat bermula dengan kata kerja', 'Ayat Arab biasanya bermula dengan <b>fi\'il</b>, iaitu kata kerja. Selepas itu barulah <b>fa\'il</b>, iaitu orang yang membuatnya.', lbl(['يَكْتُبُ', 'menulis', 'nyala'], ['الطَّالِبُ', 'pelajar itu'], ['الدَّرْسَ', 'pelajaran'])),
+    P('Tengok baris huruf akhir', 'Fa\'il berakhir dengan dhammah. Benda yang dibuat dipanggil <b>maf\'ul bih</b>, dan ia berakhir dengan fathah. Baris inilah yang memberitahu siapa buat apa.', lbl(['يَكْتُبُ', 'fi\'il'], [hujung('الطَّالِبُ'), 'fa\'il'], [hujung('الدَّرْسَ'), 'maf\'ul bih'])),
+    S(`Siapa yang membantu dalam ayat ini?${A('يُسَاعِدُ الوَلَدُ الأُمَّ', 'besar')}`, ['Anak lelaki', 'Ibu'], `${A('الوَلَدُ')} berakhir dengan dhammah, jadi dialah pembuatnya.`),
+    P('Lelaki guna ya, perempuan guna ta', 'Untuk kerja yang sedang atau akan dibuat, huruf pertama fi\'il memberitahu jantina pembuatnya.', lajur(lbl([pangkal('يَكْتُبُ'), 'dia menulis'], ['الطَّالِبُ', 'lelaki']), lbl([pangkal('تَكْتُبُ'), 'dia menulis'], ['الطَّالِبَةُ', 'perempuan']))),
+    P('Kerja yang sudah berlaku', `Untuk pembuat perempuan, tambah ta mati di hujung fi'il. Jika perkataan selepasnya ada ${A('ال')}, ta itu disebut dengan kasrah.`, lajur(lbl(['ذَهَبَ', 'sudah pergi'], ['الطَّالِبُ', 'lelaki']), lbl([hujung('ذَهَبَتِ'), 'sudah pergi'], ['الطَّالِبَةُ', 'perempuan']))),
+    S(`Pilih fi'il yang sesuai.${A(`${KOSONG} البِنْتُ الطَّعَامَ`, 'besar')}`, [A('تَطْبُخُ'), A('يَطْبُخُ')], `${A('البِنْتُ')} ialah anak perempuan. Mula dengan ta.`),
+    P('Ramai pun, fi\'il tetap satu', 'Ini peraturan yang paling kerap diuji. Bila fi\'il di <b>depan</b>, bentuknya sentiasa untuk seorang. Tidak kira pembuatnya dua orang atau ramai.', lajur(lbl(['يَكْتُبُ', '', 'nyala'], ['الطَّالِبُ', 'seorang']), lbl(['يَكْتُبُ', '', 'nyala'], ['الطَّالِبَانِ', 'dua orang']), lbl(['يَكْتُبُ', '', 'nyala'], ['الطُّلَّابُ', 'ramai']))),
+    S('Yang mana betul?', [A('يَلْعَبُ اللَّاعِبُونَ'), A('يَلْعَبُونَ اللَّاعِبُونَ')], 'Fi\'il di depan, jadi guna bentuk seorang.'),
+    P('Bila pembuat di depan', 'Sekarang terbalik. Pembuat disebut dahulu, jadi fi\'il selepasnya mesti menunjukkan jantina <b>dan</b> bilangan.', jadual(['Pembuat', 'Fi\'il'], ['الطَّالِبُ', hujungJ('يَكْتُبُ', 1)], ['الطَّالِبَانِ', hujungJ('يَكْتُبَانِ', 2)], ['الطُّلَّابُ', hujungJ('يَكْتُبُونَ', 2)], ['الطَّالِبَةُ', hujungJ('تَكْتُبُ', 1)], ['الطَّالِبَتَانِ', hujungJ('تَكْتُبَانِ', 2)], ['الطَّالِبَاتُ', hujungJ('يَكْتُبْنَ', 1)])),
+    S(`Pilih fi'il yang sesuai.${A(`المُعَلِّمُونَ ${KOSONG} فِي المَكْتَبِ`, 'besar')}`, [A('يَعْمَلُونَ'), A('يَعْمَلُ'), A('يَعْمَلْنَ')], 'Pembuat di depan dan ramai lelaki, jadi fi\'il berakhir dengan waw dan nun.'),
   ],
   kamus: [['fi\'il', 'Kata kerja. Contoh: menulis, pergi.'], ['fa\'il', 'Orang atau benda yang membuat kerja. Baris akhirnya dhammah.'], ['maf\'ul bih', 'Orang atau benda yang dikenakan kerja. Baris akhirnya fathah.'], ['mufrad', 'Bentuk untuk satu.'], ['jamak', 'Bentuk untuk tiga ke atas.']],
   nota: [
-    { h: 'Fi\'il di depan pembuat: guna bentuk seorang.', c: `${A('يَذْهَبُ الطُّلَّابُ')} dan ${A('تَذْهَبُ الطَّالِبَاتُ')}`, g: ['fiil-awal', 'fiil-fail', 'fiil-silap', 'fiil-susun'] },
+    { h: 'Fi\'il di depan pembuat: guna bentuk seorang.', c: `${A('يَذْهَبُ الطُّلَّابُ')} dan ${A('تَذْهَبُ الطَّالِبَاتُ')}`, g: ['fiil-awal', 'fiil-fail', 'fiil-silap', 'fiil-susun'] },
     { h: 'Pembuat lelaki: ya. Pembuat perempuan: ta.', c: `${A('يَقْرَأُ الوَلَدُ')}, ${A('تَقْرَأُ البِنْتُ')}`, g: ['fiil-awal', 'fiil-fail', 'fiil-silap'] },
-    { h: 'Fa\'il marfu\', maf\'ul bih manshub.', c: `${A('شَكَرَ المُعَلِّمُونَ المُدِيرَ')}: para guru yang berterima kasih.`, g: ['fiil-kes', 'fiil-susun'] },
-    { h: 'Jamak lelaki berakhir ونَ sebagai fa\'il dan ينَ sebagai maf\'ul bih.', c: `${A('حَضَرَ المُعَلِّمُونَ')}, ${A('شَكَرْتُ المُعَلِّمِينَ')}`, g: ['fiil-kes'] },
+    { h: 'Fa\'il marfu\', maf\'ul bih manshub.', c: `${A('شَكَرَ المُعَلِّمُونَ المُدِيرَ')}: para guru yang berterima kasih.`, g: ['fiil-kes', 'fiil-susun'] },
+    { h: 'Jamak lelaki berakhir ونَ sebagai fa\'il dan ينَ sebagai maf\'ul bih.', c: `${A('حَضَرَ المُعَلِّمُونَ')}, ${A('شَكَرْتُ المُعَلِّمِينَ')}`, g: ['fiil-kes'] },
     { h: 'Jangan tulis tanda ramai pada fi\'il yang berada di depan.', c: `${A('يَلْعَبُونَ الأَوْلَادُ')} silap. Betul: ${A('يَلْعَبُ الأَوْلَادُ')}`, g: ['fiil-awal', 'fiil-silap'], awas: 1 },
   ],
   soalan: [
@@ -51,7 +51,7 @@ export default [{
         [lbl([k], [sebut(o, j), NAMA_BIL[j], 'jadi'], [v.o[0]]), `Hanya ${A(sebut(o, j))} yang ${g === 'l' ? 'lelaki' : 'perempuan'}.`]] };
     }),
     G('fiil-kes', 2, 'Fa\'il atau maf\'ul bih', () => {
-      const v = pick(KERJA.filter(v => ['شَكَرَ', 'سَاعَدَ', 'اِحْتَرَمَ', 'اِسْتَقْبَلَ', 'أَكْرَمَ', 'شَجَّعَ'].includes(v.k))), o = pick(SALIM), j = pick(['lR', 'l2']), buat = pick([0, 1]), k = mudhari(v, 'huwa'), kerja = v.m.replace('berterima kasih', 'berterima kasih kepada');
+      const v = pick(KERJA.filter(v => ['شَكَرَ', 'سَاعَدَ', 'اِحْتَرَمَ', 'اِسْتَقْبَلَ', 'أَكْرَمَ', 'شَجَّعَ'].includes(v.k))), o = pick(SALIM), j = pick(['lR', 'l2']), buat = pick([0, 1]), k = mudhari(v, 'huwa'), kerja = v.m.replace('berterima kasih', 'berterima kasih kepada');
       const a = sebut(o, j, buat ? 'r' : 'n'), nama = sebutMs(o, j).toLowerCase(), m = buat ? `${sebutMs(o, j)} ${kerja} pengetua.` : `Pengetua itu ${kerja} ${nama}.`;
       const bentuk = buat ? `${KOSONG} المُدِيرَ` : `المُدِيرُ ${KOSONG}`, lain = j === 'lR' ? 'l2' : 'lR';
       return { q: soalan('Pilih bentuk yang betul.', `${k} ${bentuk}.`), a, w: [sebut(o, j, buat ? 'n' : 'r'), sebut(o, lain, buat ? 'n' : 'r'), sebut(o, buat ? 'pR' : 'l1', buat ? 'j' : 'r')], m, c: [
@@ -67,7 +67,7 @@ export default [{
         [lbl([a, 'betul', 'jadi'], [s], [v.o[0]]), `Tulis ${A(a)}.`]] };
     }),
     G('fiil-susun', 2, 'Susun fi\'il, fa\'il dan maf\'ul bih', () => {
-      const v = pick(KERJA.filter(v => !v.r && !v.o[0].includes(' '))), o = pick(ORANG), j = pick(BIL), k = mudhari(v, satu(j)), s = sebut(o, j), [w, ms] = pick([['فِي الصَّبَاحِ', 'pada waktu pagi'], ['فِي المَسَاءِ', 'pada waktu petang'], ['كُلَّ يَوْمٍ', 'setiap hari']]);
+      const v = pick(KERJA.filter(v => !v.r && !v.o[0].includes(' '))), o = pick(ORANG), j = pick(BIL), k = mudhari(v, satu(j)), s = sebut(o, j), [w, ms] = pick([['فِي الصَّبَاحِ', 'pada waktu pagi'], ['فِي المَسَاءِ', 'pada waktu petang'], ['كُلَّ يَوْمٍ', 'setiap hari']]);
       return { jenis: 'susun', q: soalan('Susun jadi ayat. Mulakan dengan fi\'il.'), kata: [k, s, v.o[0], w], terima: [[k, s, w, v.o[0]], [k, v.o[0], s, w]], m: `${maksud(o, j, v).slice(0, -1)} ${ms}.`, c: [
         [lbl([k, 'fi\'il', 'nyala']), 'Cari kata kerja dahulu. Letak di depan.'],
         [lbl([k], [hujung(s, akhirN(j, o.salim), 'nyala'), 'fa\'il: marfu\'']), 'Selepas fi\'il, cari pembuatnya. Barisnya marfu\'.'],
@@ -81,21 +81,21 @@ export default [{
   jerat: `${A('الكُتُبُ جَدِيدٌ')} silap. Buku-buku ialah benda yang ramai, jadi khabarnya ${A('جَدِيدَةٌ')}.`,
   corak: [[lbl(['المُبْتَدَأُ', 'ada ال, dhammah', 'nyala'], ['خَبَرٌ', 'tiada ال, dhammatain', 'jadi']), 'Khabar satu perkataan'], [lbl(['المُبْتَدَأُ', 'dhammah'], ['فِعْلٌ', 'ikut jantina dan bilangan', 'jadi']), 'Khabar daripada fi\'il']],
   kad: [
-    P('Ayat bermula dengan kata nama', 'Perkataan pertama dipanggil <b>mubtada\'</b>, iaitu benda yang hendak diceritakan. Berita tentangnya dipanggil <b>khabar</b>.', lbl(['الطَّالِبُ', 'pelajar itu (mubtada\')', 'nyala'], ['مُجْتَهِدٌ', 'rajin (khabar)', 'jadi'])),
-    P('Tiada perkataan "ialah"', 'Bahasa Arab tidak perlu perkataan "ialah" atau "adalah". Dua kata nama yang marfu\' sudah cukup jadi satu ayat.', senarai(['البَيْتُ كَبِيرٌ', 'Rumah itu besar.'], ['المُعَلِّمَةُ مُخْلِصَةٌ', 'Guru perempuan itu ikhlas.'])),
+    P('Ayat bermula dengan kata nama', 'Perkataan pertama dipanggil <b>mubtada\'</b>, iaitu benda yang hendak diceritakan. Berita tentangnya dipanggil <b>khabar</b>.', lbl(['الطَّالِبُ', 'pelajar itu (mubtada\')', 'nyala'], ['مُجْتَهِدٌ', 'rajin (khabar)', 'jadi'])),
+    P('Tiada perkataan "ialah"', 'Bahasa Arab tidak perlu perkataan "ialah" atau "adalah". Dua kata nama yang marfu\' sudah cukup jadi satu ayat.', senarai(['البَيْتُ كَبِيرٌ', 'Rumah itu besar.'], ['المُعَلِّمَةُ مُخْلِصَةٌ', 'Guru perempuan itu ikhlas.'])),
     S(`Mana satu khabar?${A('الحَدِيقَةُ جَمِيلَةٌ', 'besar')}`, [A('جَمِيلَةٌ'), A('الحَدِيقَةُ')], 'Taman itulah yang diceritakan. Beritanya: cantik.'),
-    P('Khabar ikut jantina', `Mubtada' perempuan, khabar pun perempuan. Tanda perempuan yang biasa ialah ta marbutah (${A('ة')}).`, lajur(lbl(['المُعَلِّمُ', 'lelaki'], ['مُخْلِصٌ', 'ikhlas']), lbl([hujung('المُعَلِّمَةُ', 1, 'nyala'), 'perempuan'], [hujung('مُخْلِصَةٌ'), 'ikhlas']))),
-    P('Khabar ikut bilangan', 'Dua orang dan ramai orang ada hujung perkataan masing-masing. Khabar meniru hujung itu.', jadual(['Mubtada\'', 'Khabar'], ['المُعَلِّمُ', 'مُخْلِصٌ'], ['المُعَلِّمَانِ', hujungJ('مُخْلِصَانِ', 2)], ['المُعَلِّمُونَ', hujungJ('مُخْلِصُونَ', 2)], ['المُعَلِّمَةُ', hujungJ('مُخْلِصَةٌ', 1)], ['المُعَلِّمَتَانِ', hujungJ('مُخْلِصَتَانِ', 3)], ['المُعَلِّمَاتُ', hujungJ('مُخْلِصَاتٌ', 2)])),
-    S(`Pilih khabar yang sesuai.${A(`اللَّاعِبُونَ ${KOSONG}`, 'besar')}`, [A('مَاهِرُونَ'), A('مَاهِرٌ'), A('مَاهِرَاتٌ')], 'Ramai lelaki, jadi khabar pun berakhir dengan waw dan nun.'),
+    P('Khabar ikut jantina', `Mubtada' perempuan, khabar pun perempuan. Tanda perempuan yang biasa ialah ta marbutah (${A('ة')}).`, lajur(lbl(['المُعَلِّمُ', 'lelaki'], ['مُخْلِصٌ', 'ikhlas']), lbl([hujung('المُعَلِّمَةُ', 1, 'nyala'), 'perempuan'], [hujung('مُخْلِصَةٌ'), 'ikhlas']))),
+    P('Khabar ikut bilangan', 'Dua orang dan ramai orang ada hujung perkataan masing-masing. Khabar meniru hujung itu.', jadual(['Mubtada\'', 'Khabar'], ['المُعَلِّمُ', 'مُخْلِصٌ'], ['المُعَلِّمَانِ', hujungJ('مُخْلِصَانِ', 2)], ['المُعَلِّمُونَ', hujungJ('مُخْلِصُونَ', 2)], ['المُعَلِّمَةُ', hujungJ('مُخْلِصَةٌ', 1)], ['المُعَلِّمَتَانِ', hujungJ('مُخْلِصَتَانِ', 3)], ['المُعَلِّمَاتُ', hujungJ('مُخْلِصَاتٌ', 2)])),
+    S(`Pilih khabar yang sesuai.${A(`اللَّاعِبُونَ ${KOSONG}`, 'besar')}`, [A('مَاهِرُونَ'), A('مَاهِرٌ'), A('مَاهِرَاتٌ')], 'Ramai lelaki, jadi khabar pun berakhir dengan waw dan nun.'),
     P('Benda yang ramai', 'Ini perangkap yang kerap keluar. Bila yang ramai itu <b>bukan manusia</b>, khabarnya guna bentuk seorang perempuan.', lajur(lbl(['الكُتُبُ', 'buku-buku', 'nyala'], ['جَدِيدَةٌ', 'baharu', 'jadi']), lbl(['البُيُوتُ', 'rumah-rumah', 'nyala'], ['كَبِيرَةٌ', 'besar', 'jadi']))),
-    S(`Pilih khabar yang sesuai.${A(`الدُّرُوسُ ${KOSONG}`, 'besar')}`, [A('سَهْلَةٌ'), A('سَهْلٌ'), A('سَهْلُونَ')], 'Pelajaran-pelajaran bukan manusia. Guna bentuk seorang perempuan.'),
-    P('Khabar boleh jadi fi\'il', 'Khabar boleh berupa kata kerja. Pembuatnya sudah di depan, jadi fi\'il ikut jantina dan bilangannya.', lbl(['المُتَطَوِّعُونَ', 'para sukarelawan', 'nyala'], ['يُسَاعِدُونَ', 'membantu', 'jadi'], ['الفُقَرَاءَ', 'orang miskin'])),
+    S(`Pilih khabar yang sesuai.${A(`الدُّرُوسُ ${KOSONG}`, 'besar')}`, [A('سَهْلَةٌ'), A('سَهْلٌ'), A('سَهْلُونَ')], 'Pelajaran-pelajaran bukan manusia. Guna bentuk seorang perempuan.'),
+    P('Khabar boleh jadi fi\'il', 'Khabar boleh berupa kata kerja. Pembuatnya sudah di depan, jadi fi\'il ikut jantina dan bilangannya.', lbl(['المُتَطَوِّعُونَ', 'para sukarelawan', 'nyala'], ['يُسَاعِدُونَ', 'membantu', 'jadi'], ['الفُقَرَاءَ', 'orang miskin'])),
   ],
   kamus: [['mubtada\'', 'Kata nama di awal ayat yang hendak diceritakan. Marfu\'.'], ['khabar', 'Berita tentang mubtada\'. Marfu\'.'], ['khabar mufrad', 'Khabar satu perkataan sahaja, bukan fi\'il dan bukan frasa.'], ['mudzakkar', 'Lelaki, atau perkataan yang dikira lelaki.'], ['mu\'annats', 'Perempuan, atau perkataan yang dikira perempuan.']],
   nota: [
     { h: 'Mubtada\' dan khabar kedua-duanya marfu\'.', c: `${A('المُدِيرُ مُخْلِصٌ')}: pengetua itu ikhlas.`, g: ['khabar-sifat', 'khabar-susun'] },
-    { h: 'Khabar ikut mubtada\' dalam jantina dan bilangan.', c: `${A('المُعَلِّمَتَانِ مُخْلِصَتَانِ')}`, g: ['khabar-sifat', 'mubtada-cari', 'khabar-silap'] },
-    { h: 'Khabar daripada fi\'il ikut jantina dan bilangan juga.', c: `${A('الطَّالِبَاتُ يَكْتُبْنَ')}, ${A('الطُّلَّابُ يَكْتُبُونَ')}`, g: ['khabar-fiil', 'mubtada-cari', 'khabar-silap'] },
+    { h: 'Khabar ikut mubtada\' dalam jantina dan bilangan.', c: `${A('المُعَلِّمَتَانِ مُخْلِصَتَانِ')}`, g: ['khabar-sifat', 'mubtada-cari', 'khabar-silap'] },
+    { h: 'Khabar daripada fi\'il ikut jantina dan bilangan juga.', c: `${A('الطَّالِبَاتُ يَكْتُبْنَ')}, ${A('الطُّلَّابُ يَكْتُبُونَ')}`, g: ['khabar-fiil', 'mubtada-cari', 'khabar-silap'] },
     { h: 'Jamak bukan manusia dikira seorang perempuan.', c: `${A('الكُتُبُ مُفِيدَةٌ')}: buku-buku itu berfaedah.`, g: ['khabar-benda'], awas: 1 },
     { h: `Khabar biasanya tiada ${A('ال')}.`, c: `${A('البَيْتُ كَبِيرٌ')} ialah ayat. ${A('البَيْتُ الكَبِيرُ')} belum jadi ayat.`, g: ['khabar-susun', 'khabar-sifat'], awas: 1 },
   ],
@@ -136,7 +136,7 @@ export default [{
         [lbl([s], [a, 'betul', 'jadi']), `Tulis ${A(a)}.`]] };
     }),
     G('khabar-susun', 2, 'Susun mubtada\' dan khabar', () => {
-      const o = pick(ORANG), j = pick(BIL), s = sebut(o, j), [t, x, ms] = pick([['مُجْتَهِد', 'فِي العَمَلِ', 'rajin dalam kerja'], ['مَاهِر', 'فِي السِّبَاحَةِ', 'mahir dalam renang'], ['مَشْهُور', 'فِي المَدِينَةِ', 'terkenal di bandar']]), a = sifatBil(SIFAT_ORANG.find(z => z.l === t), j);
+      const o = pick(ORANG), j = pick(BIL), s = sebut(o, j), [t, x, ms] = pick([['مُجْتَهِد', 'فِي العَمَلِ', 'rajin dalam kerja'], ['مَاهِر', 'فِي السِّبَاحَةِ', 'mahir dalam renang'], ['مَشْهُور', 'فِي المَدِينَةِ', 'terkenal di bandar']]), a = sifatBil(SIFAT_ORANG.find(z => z.l === t), j);
       return { jenis: 'susun', q: soalan('Susun jadi ayat. Mulakan dengan mubtada\'.'), kata: [s, a, ...x.split(' ')], m: `${sebutMs(o, j)} ${ms}.`, c: [
         [lbl([s, 'mubtada\'', 'nyala']), `Mubtada' ada ${A('ال')} dan berada di depan.`],
         [lbl([s], [a, 'khabar', 'jadi']), `Khabar tiada ${A('ال')}. Ia datang selepas mubtada'.`],
