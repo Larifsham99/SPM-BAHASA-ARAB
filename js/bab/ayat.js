@@ -188,7 +188,7 @@ export default [{
   id: 'harakat', n: 'Letak baris', ar: 'ضَبْطُ الكَلِمَاتِ بِالشَّكْلِ', aras: 3, kira: { f: 34 }, tetap: '2 perkataan, 4 markah',
   apa: 'Letakkan baris pada perkataan dalam petikan',
   kunci: ['Baris huruf <b>akhir</b> ikut kedudukan dalam ayat.', 'Baris huruf lain ikut wazan perkataan itu.', 'Setiap perkataan dua markah: satu huruf akhir, satu huruf yang lain.'],
-  jerat: `Selepas ${A('ال')}, huruf syamsi perlu shaddah: ${A('الصَّبَاحُ')}. Ramai pelajar tertinggal shaddah ini.`,
+  jerat: `Selepas ${A('ال')}, huruf syamsi perlu shaddah: ${A('الصَّبَاحُ')}. Jangan tertinggal shaddahnya.`,
   corak: [[lbl(['المُحَافَظَ', 'ikut wazan', 'nyala'], ['ةُ', 'ikut ayat', 'jadi']), 'Dua bahagian, dua markah']],
   kad: [
     P('Pecahkan kepada dua kerja', 'Baris <b>huruf akhir</b> bergantung pada tugasnya dalam ayat. Baris huruf <b>yang lain</b> bergantung pada wazannya. Buat satu demi satu.', lbl([hujung('الوَزِيرُ'), 'fa\'il: dhammah'])),

@@ -105,7 +105,7 @@ export default [{
     P('Perempuan tanpa tanda', 'Beberapa perkataan dikira perempuan walaupun tiada tanda. Hafal yang kerap digunakan.', senarai(['الأُمُّ وَالبِنْتُ وَالأُخْتُ', 'Memang orang perempuan.'], ['الشَّمْسُ وَالأَرْضُ', 'Matahari dan bumi.'], ['العَيْنُ وَاليَدُ', 'Anggota badan yang berpasangan.'])),
     P('Lelaki yang ada ة', `Nama lelaki seperti ${A('حَمْزَةُ')} dan ${A('أُسَامَةُ')} tetap lelaki. Lihat orangnya, bukan hurufnya.`),
     S(`Adakah perkataan ini lelaki atau perempuan?${A('الشَّمْسُ', 'besar')}`, ['Perempuan', 'Lelaki'], 'Matahari ialah perempuan tanpa tanda. Perlu dihafal.'),
-    P('Benda yang banyak', 'Bila benda jadi banyak, ia dikira sebagai <b>seorang perempuan</b>. Peraturan ini kerap keluar dalam peperiksaan.', lbl(['كِتَابٌ', 'sebuah buku: lelaki'], ['كُتُبٌ', 'buku-buku: perempuan', 'nyala'])),
+    P('Benda yang banyak', 'Bila benda jadi banyak, ia dikira sebagai <b>seorang perempuan</b>. Anda akan jumpa peraturan ini lagi dalam topik kata sifat dan khabar.', lbl(['كِتَابٌ', 'sebuah buku: lelaki'], ['كُتُبٌ', 'buku-buku: perempuan', 'nyala'])),
   ],
   kamus: [['ta marbutah', 'Huruf ة di hujung perkataan.'], ['jamak taksir', 'Jamak yang bentuknya berubah dan perlu dihafal.']],
   nota: [

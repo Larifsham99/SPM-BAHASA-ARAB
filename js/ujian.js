@@ -21,7 +21,7 @@ const panel = { buka: true, y: 0 }; // petikan kekal di tempat yang sama bila be
 // ---------- menu ----------
 export function menu() {
   const kata = b => { const E = ambil(b); return !E ? '' : E.buka ? 'Lihat skor' : 'Sambung'; };
-  lukis(`<h1>Kertas SPM</h1><p>Seperti peperiksaan sebenar: ada jam, ada skema. Kalau baru bermula, <a href="#laluan">belajar topik dahulu</a>.</p>
+  lukis(`<h1>Kertas SPM</h1><p>Ikut format kertas percubaan negeri 2026: ada jam, ada skema. Kalau baru bermula, <a href="#laluan">belajar topik dahulu</a>.</p>
   <section class="kad"><h2>Kertas penuh</h2><p>Tiga bahagian, 100 markah, ${tempoh(0)}. Soalannya disusun baharu setiap kali.</p><div><a class="btn utama" href="#kertas-0">${kata(0) || 'Buka kertas penuh'}</a></div></section>
   <section class="kad"><h2>Satu bahagian sahaja</h2><ul class="ringkas">${[1, 2, 3].map(b => `<li><a href="#kertas-${b}"><span class="dua"><b>${BHG[b].n}</b><span class="pudar">${BHG[b].apa}</span></span><span class="dua"><span>${BHG[b].m} markah</span><span class="pudar">${kata(b) || tempoh(b)}</span></span></a></li>`).join('')}</ul></section>
   <p class="pudar kecil">Susunan dan markahnya ikut 17 kertas percubaan negeri 2026 bagi kod 2361/1. Petikan, soalan dan karangan ditulis khas untuk app ini, bukan salinan kertas sebenar. Ujian lisan belum ada.</p>`);

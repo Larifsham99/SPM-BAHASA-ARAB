@@ -116,7 +116,7 @@ export default [{
     P('Dua puluh lima markah', 'Inilah soalan yang paling banyak markahnya. Kosa kata dan ejaan sahaja bernilai sepuluh.', jadual(['Bahagian', 'Markah'], ['Kosa kata dan ejaan', '10'], ['Tatabahasa', '7'], ['Gaya bahasa', '5'], ['Susunan dan format', '3'])),
     P('Lima perenggan', 'Rancang dahulu sebelum menulis: satu pembuka, tiga isi, satu penutup. 25 patah perkataan setiap perenggan sudah menjadi 125.', lbl(['المُقَدِّمَةُ', 'pembuka'], ['أَوَّلًا', 'isi 1', 'jadi'], ['ثَانِيًا', 'isi 2', 'jadi'], ['ثَالِثًا', 'isi 3', 'jadi'], ['فِي الخِتَامِ', 'penutup'])),
     S('Berapa perenggan yang mudah untuk mencapai 120 patah perkataan?', ['Lima perenggan, 25 patah setiap satu', 'Dua perenggan, 25 patah setiap satu', 'Satu perenggan, 40 patah'], 'Lima kali 25 ialah 125.'),
-    P('Rencana', 'Karangan biasa tentang satu tajuk. Ini format yang paling kerap keluar dan paling mudah.', jadual(null, ...FORMAT.rencana.perlu)),
+    P('Rencana', 'Karangan biasa tentang satu tajuk. Mulakan latihan anda dengan yang ini.', jadual(null, ...FORMAT.rencana.perlu)),
     P('Laporan', 'Menceritakan program yang sudah berlaku. Gunakan fi\'il madhi.', jadual(null, ...FORMAT.laporan.perlu)),
     S('Laporan menggunakan jenis fi\'il yang mana?', [`Madhi, seperti ${A('بَدَأَ البَرْنَامَجُ')}`, `Amr, seperti ${A('اِبْدَأْ')}`], 'Program itu sudah berlaku, jadi gunakan madhi.'),
     P('Ucapan', 'Bercakap kepada hadirin. Panggil mereka sekali-sekala supaya nampak seperti ucapan.', jadual(null, ...FORMAT.ucapan.perlu)),
