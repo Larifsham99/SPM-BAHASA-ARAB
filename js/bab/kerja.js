@@ -33,7 +33,7 @@ export default [{
     P('Hujung ikut orang yang disuruh', 'Perempuan, dua orang dan ramai ada hujung masing-masing.', jadual(['Siapa', 'Amr'], ['seorang lelaki', W('اُكْتُبْ')], ['seorang perempuan', W('اُكْتُبِي')], ['dua orang', W('اُكْتُبَا')], ['ramai lelaki', W('اُكْتُبُوا', 2)], ['ramai perempuan', W('اُكْتُبْنَ')])),
     S(`Pilih fi'il amr yang sesuai.${A(`${KOSONG} إِلَى المَسْجِدِ يَا فَاطِمَةُ`, 'besar')}`, [A('اِذْهَبِي'), A('اِذْهَبْ'), A('اِذْهَبُوا')], 'Fatimah seorang perempuan. Hujungnya ya.'),
     P('Cara bina amr', '1. Ambil mudhari\'.<br>2. Buang huruf depan.<br>3. Matikan huruf akhir.<br>4. Jika huruf pertama sukun, tambah alif di depan supaya boleh dibaca.', tukar('يَجْلِسُ', 'جْلِسْ', 'اِجْلِسْ')),
-    P('Alif berbaris apa?', 'Tengok huruf kedua terakhir pada mudhari\'. Jika dhammah, alif berbaris dhammah. Jika tidak, kasrah.', jadual(['Mudhari\'', 'Amr'], ['يَكْتُبُ', W2('اُكْتُبْ')], ['يَفْتَحُ', W2('اِفْتَحْ')], ['يَجْلِسُ', W2('اِجْلِسْ')])),
+    P('Alif berbaris apa?', 'Lihat huruf kedua terakhir pada mudhari\'. Jika dhammah, alif berbaris dhammah. Jika tidak, kasrah.', jadual(['Mudhari\'', 'Amr'], ['يَكْتُبُ', W2('اُكْتُبْ')], ['يَفْتَحُ', W2('اِفْتَحْ')], ['يَجْلِسُ', W2('اِجْلِسْ')])),
     P(`Wazan ${A('أَفْعَلَ')} guna hamzah`, `Fi'il seperti ${A('أَرْسَلَ')} dan ${A('أَغْلَقَ')} ada hamzah berbaris fathah pada amrnya. Jangan tinggalkan hamzah itu.`, lbl([pangkal('أَرْسِلْ'), 'hantarlah'], [pangkal('أَغْلِقْ'), 'tutuplah'])),
     S(`Pilih fi'il amr yang sesuai.${A(`${KOSONG} يَا أَوْلَادُ`, 'besar')}`, [A('اِجْتَهِدُوا'), A('اِجْتَهَدُوا'), A('اِجْتَهِدْنَ')], 'Ramai lelaki, jadi waw dan alif. Huruf ha berkasrah kerana suruhan.'),
     P('Larangan', `Letak ${A('لَا')} di depan mudhari', kemudian majzumkan. Hujungnya sama seperti amr.`, jadual(['Siapa', 'Larangan'], ['seorang lelaki', A('لَا ' + hujung('تَلْعَبْ'))], ['seorang perempuan', A('لَا ' + hujung('تَلْعَبِي'))], ['ramai lelaki', A('لَا ' + hujung('تَلْعَبُوا', 2))], ['ramai perempuan', A('لَا ' + hujung('تَلْعَبْنَ'))])),
@@ -48,11 +48,11 @@ export default [{
   soalan: [
     G('amr-pilih', 1, 'Pilih fi\'il amr', () => {
       const [k, o, ms] = pick(SURUH), v = kerja(k), d = pick(ANDA), [s, sm] = pick(SERU[d]), a = amr(v, d), w = ambil(ANDA.map(x => amr(v, x)).filter(x => x !== a), 3);
-      return { q: soalan('Pilih fi\'il amr yang sesuai.', `${KOSONG} ${lengkap(o, d)}، ${s}.`), a, w, m: `${besarkan(ms)}, ${kecilkan(sm)}.`, c: [[lbl([KOSONG], [lengkap(o, d)], [s, SIAPA[d], 'nyala']), `Tengok siapa yang diseru: ${SIAPA[d]}.`], [JADUAL_AMR(v), 'Setiap orang ada hujungnya.'], [lbl([hujung(a, ekor(a)), SIAPA[d]], [lengkap(o, d)], [s]), `Jawapannya ${A(a)}.`]] };
+      return { q: soalan('Pilih fi\'il amr yang sesuai.', `${KOSONG} ${lengkap(o, d)}، ${s}.`), a, w, m: `${besarkan(ms)}, ${kecilkan(sm)}.`, c: [[lbl([KOSONG], [lengkap(o, d)], [s, SIAPA[d], 'nyala']), `Lihat siapa yang diseru: ${SIAPA[d]}.`], [JADUAL_AMR(v), 'Setiap orang ada hujungnya.'], [lbl([hujung(a, ekor(a)), SIAPA[d]], [lengkap(o, d)], [s]), `Jawapannya ${A(a)}.`]] };
     }),
     G('amr-siapa', 1, 'Siapa yang disuruh', () => {
       const [k, o, ms] = pick(SURUH.filter(x => !x[1].endsWith('*'))), v = kerja(k), d = pick(['anta', 'anti', 'antumaL', 'antum', 'antunna']), [s, sm] = pick(SERU[d]), k1 = amr(v, d), w = ambil(['anta', 'anti', 'antumaL', 'antum', 'antunna'].filter(x => x !== d), 3).map(x => pick(SERU[x])[0]);
-      return { q: soalan('Pilih orang yang sesuai diseru.', `${k1} ${o}، ${KOSONG}.`), a: s, w, m: `${besarkan(ms)}, ${kecilkan(sm)}.`, c: [[lbl([hujung(k1, ekor(k1), 'nyala'), 'tengok hujungnya'], [o], [KOSONG]), 'Hujung fi\'il amr memberitahu siapa yang disuruh.'], [JADUAL_AMR(v), `${A(k1)} untuk ${SIAPA[d]}.`], [lbl([k1], [o], [s, SIAPA[d], 'jadi']), `Jawapannya ${A(s)}.`]] };
+      return { q: soalan('Pilih orang yang sesuai diseru.', `${k1} ${o}، ${KOSONG}.`), a: s, w, m: `${besarkan(ms)}, ${kecilkan(sm)}.`, c: [[lbl([hujung(k1, ekor(k1), 'nyala'), 'lihat hujungnya'], [o], [KOSONG]), 'Hujung fi\'il amr memberitahu siapa yang disuruh.'], [JADUAL_AMR(v), `${A(k1)} untuk ${SIAPA[d]}.`], [lbl([k1], [o], [s, SIAPA[d], 'jadi']), `Jawapannya ${A(s)}.`]] };
     }),
     G('amr-taip', 2, 'Taip fi\'il amr', () => {
       const v = kerja(pick(SURUH)[0]), d = pick(['anta', 'anta', 'anti', 'antum']), a = amr(v, d);
@@ -109,7 +109,7 @@ export default [{
     }),
     G('mudhari-alat', 2, 'Pilih alat yang sesuai', () => {
       const o = pick(ORANG), j = pick(['l1', 'p1']), v = pick(NAFI.filter(v => v.h)), d = DIRI_BIL[j], kes = pick(['manshub', 'majzum']), a = kes === 'manshub' ? 'لَنْ' : 'لَمْ', k = mudhari(v, d, kes), s = sebut(o, j);
-      return { q: soalan('Pilih perkataan yang sesuai dengan baris fi\'il.', `${s} ${KOSONG} ${k} ${v.o[0]}.`), a, w: [a === 'لَنْ' ? 'لَمْ' : 'لَنْ', 'سَوْفَ'], m: `${sebutMs(o, j)} ${kes === 'manshub' ? 'tidak akan' : 'tidak'} ${v.m} ${v.o[1]}.`, c: [[lbl([KOSONG], [hujung(k, 1, 'nyala'), kes === 'manshub' ? 'fathah' : 'sukun']), 'Tengok baris hujung fi\'il.'], [jadual(null, ['لَنْ', 'fathah'], ['لَمْ', 'sukun'], ['سَوْفَ', 'dhammah']), `Hujungnya ${kes === 'manshub' ? 'fathah' : 'sukun'}, jadi alatnya ${A(a)}.`]] };
+      return { q: soalan('Pilih perkataan yang sesuai dengan baris fi\'il.', `${s} ${KOSONG} ${k} ${v.o[0]}.`), a, w: [a === 'لَنْ' ? 'لَمْ' : 'لَنْ', 'سَوْفَ'], m: `${sebutMs(o, j)} ${kes === 'manshub' ? 'tidak akan' : 'tidak'} ${v.m} ${v.o[1]}.`, c: [[lbl([KOSONG], [hujung(k, 1, 'nyala'), kes === 'manshub' ? 'fathah' : 'sukun']), 'Lihat baris hujung fi\'il.'], [jadual(null, ['لَنْ', 'fathah'], ['لَمْ', 'sukun'], ['سَوْفَ', 'dhammah']), `Hujungnya ${kes === 'manshub' ? 'fathah' : 'sukun'}, jadi alatnya ${A(a)}.`]] };
     }),
     G('mudhari-silap', 2, 'Betulkan fi\'il yang silap', () => {
       const o = pick(ORANG), j = pick(['l2', 'lR', 'p2']), v = pick(NAFI), d = DIRI_BIL[j], [t, m] = pick([['لَمْ', 'tidak'], ['لَنْ', 'tidak akan']]), kes = t === 'لَمْ' ? 'majzum' : 'manshub', x = mudhari(v, d), a = mudhari(v, d, kes), s = sebut(o, j);

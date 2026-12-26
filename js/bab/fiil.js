@@ -17,7 +17,7 @@ export default [{
   corak: [[lbl(['فِعْلٌ', 'bentuk seorang', 'nyala'], ['فَاعِلٌ', 'dhammah'], ['مَفْعُولٌ بِهِ', 'fathah']), 'Fi\'il di depan'], [lbl(['فَاعِلُ الكِتَابَةِ', 'pembuat'], ['فِعْلٌ', 'ikut jantina dan bilangan', 'nyala']), 'Pembuat di depan']],
   kad: [
     P('Ayat bermula dengan kata kerja', 'Ayat Arab biasanya bermula dengan <b>fi\'il</b>, iaitu kata kerja. Selepas itu barulah <b>fa\'il</b>, iaitu orang yang membuatnya.', lbl(['يَكْتُبُ', 'menulis', 'nyala'], ['الطَّالِبُ', 'pelajar itu'], ['الدَّرْسَ', 'pelajaran'])),
-    P('Tengok baris huruf akhir', 'Fa\'il berakhir dengan dhammah. Benda yang dibuat dipanggil <b>maf\'ul bih</b>, dan ia berakhir dengan fathah. Baris inilah yang memberitahu siapa buat apa.', lbl(['يَكْتُبُ', 'fi\'il'], [hujung('الطَّالِبُ'), 'fa\'il'], [hujung('الدَّرْسَ'), 'maf\'ul bih'])),
+    P('Lihat baris huruf akhir', 'Fa\'il berakhir dengan dhammah. Benda yang dibuat dipanggil <b>maf\'ul bih</b>, dan ia berakhir dengan fathah. Baris inilah yang memberitahu siapa buat apa.', lbl(['يَكْتُبُ', 'fi\'il'], [hujung('الطَّالِبُ'), 'fa\'il'], [hujung('الدَّرْسَ'), 'maf\'ul bih'])),
     S(`Siapa yang membantu dalam ayat ini?${A('يُسَاعِدُ الوَلَدُ الأُمَّ', 'besar')}`, ['Anak lelaki', 'Ibu'], `${A('الوَلَدُ')} berakhir dengan dhammah, jadi dialah pembuatnya.`),
     P('Lelaki guna ya, perempuan guna ta', 'Untuk kerja yang sedang atau akan dibuat, huruf pertama fi\'il memberitahu jantina pembuatnya.', lajur(lbl([pangkal('يَكْتُبُ'), 'dia menulis'], ['الطَّالِبُ', 'lelaki']), lbl([pangkal('تَكْتُبُ'), 'dia menulis'], ['الطَّالِبَةُ', 'perempuan']))),
     P('Kerja yang sudah berlaku', `Untuk pembuat perempuan, tambah ta mati di hujung fi'il. Jika perkataan selepasnya ada ${A('ال')}, ta itu disebut dengan kasrah.`, lajur(lbl(['ذَهَبَ', 'sudah pergi'], ['الطَّالِبُ', 'lelaki']), lbl([hujung('ذَهَبَتِ'), 'sudah pergi'], ['الطَّالِبَةُ', 'perempuan']))),
@@ -47,7 +47,7 @@ export default [{
       const o = pick(SALIM), g = pick(['l', 'p']), j = g + pick(['1', '2', 'R']), v = pick(SEORANG), k = mudhari(v, satu(j)), lain = g === 'l' ? 'p' : 'l';
       return { q: soalan('Pilih pembuat yang sesuai dengan fi\'il.', `${k} ${KOSONG} ${v.o[0]}.`), a: sebut(o, j), w: ['1', '2', 'R'].map(b => sebut(o, lain + b)), m: maksud(o, j, v), c: [
         [lbl([pangkal(k, 1, 'nyala'), 'huruf pertama'], [KOSONG], [v.o[0]]), `Fi'il bermula dengan ${g === 'l' ? 'ya' : 'ta'}. Pembuatnya mesti ${g === 'l' ? 'lelaki' : 'perempuan'}.`],
-        [lbl([k, 'bentuk seorang'], [KOSONG, 'bilangan bebas', 'nyala']), 'Fi\'il di depan tidak memberitahu bilangan. Jadi tengok jantina sahaja.'],
+        [lbl([k, 'bentuk seorang'], [KOSONG, 'bilangan bebas', 'nyala']), 'Fi\'il di depan tidak memberitahu bilangan. Jadi lihat jantina sahaja.'],
         [lbl([k], [sebut(o, j), NAMA_BIL[j], 'jadi'], [v.o[0]]), `Hanya ${A(sebut(o, j))} yang ${g === 'l' ? 'lelaki' : 'perempuan'}.`]] };
     }),
     G('fiil-kes', 2, 'Fa\'il atau maf\'ul bih', () => {
@@ -104,7 +104,7 @@ export default [{
       const o = pick(ORANG), j = pick(BIL), t = pick(SIFAT_ORANG), s = sebut(o, j), a = sifatBil(t, j), W = shuffle(BIL.filter(b => b !== j && !(j === 'lR' && b === 'p1'))).slice(0, 3);
       return { q: soalan('Pilih khabar yang sesuai.', `${s} ${KOSONG}.`), a, w: W.map(b => sifatBil(t, b)), m: `${sebutMs(o, j)} ${sifatMs(t, j)}.`, c: [
         [lbl([s, 'mubtada\'', 'nyala'], [KOSONG, 'khabar']), 'Khabar mesti sama jantina dan bilangan dengan mubtada\'.'],
-        [lbl([hujung(s, akhirN(j, o.salim), 'nyala'), NAMA_BIL[j]]), `Tengok hujung ${A(s)}: ${NAMA_BIL[j]}.`],
+        [lbl([hujung(s, akhirN(j, o.salim), 'nyala'), NAMA_BIL[j]]), `Lihat hujung ${A(s)}: ${NAMA_BIL[j]}.`],
         [lbl([s], [hujung(a, akhirN(j)), NAMA_BIL[j]]), `Khabar yang sama ialah ${A(a)}.`]] };
     }),
     G('khabar-fiil', 1, 'Fi\'il selepas pembuat', () => {

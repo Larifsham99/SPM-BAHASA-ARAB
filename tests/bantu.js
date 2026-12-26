@@ -1,5 +1,9 @@
 // Alat bersama untuk ujian.
 import { belah, kemas } from '../js/arab.js';
+import { FRASA, WAZAN_AYAT } from '../js/bahan/frasa.js';
+import { PETIKAN, IDEA } from '../js/bahan/petikan.js';
+import { RAJAH, KARANGAN, ayatRajah, ayatKarangan } from '../js/bahan/karangan.js';
+import { KATA } from '../js/bahan/kosa.js';
 // Huruf yang tertinggal baris. Alif, waw dan ya panjang serta lam pada ال tidak dikira.
 export function bogel(kata, akhir = true) {
   const L = belah(kemas(kata)), R = [];
@@ -19,3 +23,10 @@ export const perkataan = html => String(html).replace(/<[^>]*data-ms="[^"]*"[^>]
 export const melayu = html => String(html).replace(/<[^>]+>/g, ' ').replace(/[\u0600-\u06ff\u200c\u200d]+/g, ' ').replace(/\s+/g, ' ').trim();
 // Lawati semua rentetan dalam sesuatu objek
 export function rentetan(o, f, jalan = '') { if (typeof o === 'string') f(o, jalan); else if (Array.isArray(o)) o.forEach((x, i) => rentetan(x, f, `${jalan}[${i}]`)); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) rentetan(v, f, `${jalan}.${k}`); }
+// Semua ayat dan perkataan contoh yang mungkin ditaip oleh pelajar
+export const SEMUA_AYAT = () => [...FRASA.map(f => f.ay), ...WAZAN_AYAT.flatMap(w => [w.c, w.ay]), ...PETIKAN.flatMap(p => [p.tajuk, ...p.teks.flat().map(a => a[0]), ...p.soal.flatMap(s => [s.q, s.j]), ...p.sinonim.map(z => z.j), ...p.antonim.map(z => z.j), ...p.keluar.flatMap(k => k.a)]), ...IDEA.flatMap(i => i.isi.map(z => z.a)), ...RAJAH.flatMap(r => ayatRajah(r).map(a => a[0])), ...KARANGAN.flatMap(k => ayatKarangan(k).map(a => a[0])), ...KATA.flatMap(z => [z.a, z.j].filter(Boolean))];
+// Modul skrin memerlukan document semasa dimuat. Unsur palsu ini menerima apa sahaja tanpa berbuat apa-apa.
+export function halamanPalsu() {
+  const unsur = () => ({ innerHTML: '', dataset: {}, style: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, setAttribute() {}, getAttribute: () => null, append() {}, remove() {}, focus() {} });
+  globalThis.document = { ...unsur(), body: unsur(), documentElement: unsur(), createElement: unsur, querySelector: s => s === '#isi' ? unsur() : null };
+}

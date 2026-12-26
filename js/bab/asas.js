@@ -58,7 +58,7 @@ export default [{
     G('baris-bunyi', 1, 'Baca perkataan berbaris', () => { const [a, r, ...w] = pick(BUNYI); return { q: soalan(`Yang mana dibaca <b>${r}</b>?`), a, w, c: [[lbl(['بَ', 'a'], ['بِ', 'i'], ['بُ', 'u']), 'Ingat tiga bunyi pendek ini dahulu.'], [lbl(...belah(a).map(z => [z.h + z.b])), `Pecahkan huruf demi huruf: <b>${r}</b>.`], [lbl([a, r, 'jadi']), `Jawapannya ${A(a)}.`]] }; }),
     G('baris-nama', 1, 'Nama baris di hujung perkataan', () => {
       const b = pick(BENDA), rupa = pick(['al', 'nun']), kes = pick(['r', 'n', 'j']), k = tunggal(b.t, kes, rupa), L = belah(k), z = L.at(-1).h === 'ا' ? L.at(-2) : L.at(-1), a = NAMA_BARIS[z.b.at(-1)];
-      return { q: soalan('Baris apakah pada hujung perkataan ini?', k), a, w: shuffle(['fathah', 'kasrah', 'dhammah', 'fathatain', 'kasratain', 'dhammatain'].filter(x => x !== a)).slice(0, 3), c: [[lbl([hujung(k, L.at(-1).h === 'ا' ? 2 : 1, 'nyala')]), 'Tengok hujung perkataan sahaja.'], [lbl(['ـَ', 'fathah'], ['ـِ', 'kasrah'], ['ـُ', 'dhammah']), rupa === 'nun' ? 'Barisnya berkembar, jadi namanya berakhir dengan "tain".' : 'Barisnya satu sahaja, jadi bukan tanwin.'], [lbl([hujung(k, L.at(-1).h === 'ا' ? 2 : 1), a]), `Namanya ${a}.`]] };
+      return { q: soalan('Baris apakah pada hujung perkataan ini?', k), a, w: shuffle(['fathah', 'kasrah', 'dhammah', 'fathatain', 'kasratain', 'dhammatain'].filter(x => x !== a)).slice(0, 3), c: [[lbl([hujung(k, L.at(-1).h === 'ا' ? 2 : 1, 'nyala')]), 'Lihat hujung perkataan sahaja.'], [lbl(['ـَ', 'fathah'], ['ـِ', 'kasrah'], ['ـُ', 'dhammah']), rupa === 'nun' ? 'Barisnya berkembar, jadi namanya berakhir dengan "tain".' : 'Barisnya satu sahaja, jadi bukan tanwin.'], [lbl([hujung(k, L.at(-1).h === 'ا' ? 2 : 1), a]), `Namanya ${a}.`]] };
     }),
   ],
 }, {
@@ -103,7 +103,7 @@ export default [{
     P('Tanda utama: ta marbutah', `Huruf ${A('ة')} di hujung ialah tanda perempuan yang paling biasa.`, jadual(['Lelaki', 'Perempuan'], ['طَالِبٌ', W('طَالِبَةٌ')], ['مُعَلِّمٌ', W('مُعَلِّمَةٌ')], ['مُجْتَهِدٌ', W('مُجْتَهِدَةٌ')])),
     S('Yang mana perempuan?', [A('السَّيَّارَةُ'), A('البَابُ'), A('القَلَمُ')], `Ada ${A('ة')} di hujungnya.`),
     P('Perempuan tanpa tanda', 'Beberapa perkataan dikira perempuan walaupun tiada tanda. Hafal yang kerap digunakan.', senarai(['الأُمُّ وَالبِنْتُ وَالأُخْتُ', 'Memang orang perempuan.'], ['الشَّمْسُ وَالأَرْضُ', 'Matahari dan bumi.'], ['العَيْنُ وَاليَدُ', 'Anggota badan yang berpasangan.'])),
-    P('Lelaki yang ada ة', `Nama lelaki seperti ${A('حَمْزَةُ')} dan ${A('أُسَامَةُ')} tetap lelaki. Tengok orangnya, bukan hurufnya.`),
+    P('Lelaki yang ada ة', `Nama lelaki seperti ${A('حَمْزَةُ')} dan ${A('أُسَامَةُ')} tetap lelaki. Lihat orangnya, bukan hurufnya.`),
     S(`Adakah perkataan ini lelaki atau perempuan?${A('الشَّمْسُ', 'besar')}`, ['Perempuan', 'Lelaki'], 'Matahari ialah perempuan tanpa tanda. Perlu dihafal.'),
     P('Benda yang banyak', 'Bila benda jadi banyak, ia dikira sebagai <b>seorang perempuan</b>. Peraturan ini kerap keluar dalam peperiksaan.', lbl(['كِتَابٌ', 'sebuah buku: lelaki'], ['كُتُبٌ', 'buku-buku: perempuan', 'nyala'])),
   ],
@@ -116,7 +116,7 @@ export default [{
   soalan: [
     G('jantina-teka', 1, 'Lelaki atau perempuan', () => {
       const p = pick([0, 1]), [k, m, sebab] = p ? pick([() => { const b = pick(BENDA.filter(b => b.p)); return [benda(b, 0), b.m, `Ada ${A('ة')} di hujung.`]; }, () => [...pick(TANPA_TA), 'Ia perempuan walaupun tiada tanda. Hafalkan.'], () => { const b = pick(BENDA); return [benda(b, 1), jamakMs(b.m), 'Ia benda yang banyak, jadi dikira perempuan.']; }])() : pick([() => { const b = pick(BENDA.filter(b => !b.p)); return [benda(b, 0), b.m, 'Tiada tanda perempuan, dan hanya satu.']; }, () => [...pick(MUDZAKKAR), 'Tiada tanda perempuan.']])();
-      return { q: soalan('Perkataan ini lelaki atau perempuan?', k), a: p ? 'Perempuan' : 'Lelaki', w: [p ? 'Lelaki' : 'Perempuan'], m: `Maksud: ${m}`, c: [[lbl([hujung(k, 1, 'nyala'), m]), 'Tengok hujung perkataan, kemudian fikir maksudnya.'], [lbl([k, p ? 'perempuan' : 'lelaki', 'jadi']), sebab]] };
+      return { q: soalan('Perkataan ini lelaki atau perempuan?', k), a: p ? 'Perempuan' : 'Lelaki', w: [p ? 'Lelaki' : 'Perempuan'], m: `Maksud: ${m}`, c: [[lbl([hujung(k, 1, 'nyala'), m]), 'Lihat hujung perkataan, kemudian fikir maksudnya.'], [lbl([k, p ? 'perempuan' : 'lelaki', 'jadi']), sebab]] };
     }),
     G('jantina-tukar', 1, 'Tukar kepada perempuan', () => {
       const o = pick(ORANG.filter(o => o.p === o.l + 'َة')), a = tunggal(o.p, 'r', 'nun');
@@ -151,7 +151,7 @@ export default [{
       const lain = shuffle(BENDA.filter(x => x !== b)).slice(0, 2).map(x => benda(x, 1, 'r', 'nun'));
       return { q: soalan('Pilih <b>jamak</b> bagi perkataan ini.', s), a, w: t ? [sebut(o, (g === 'l' ? 'p' : 'l') + 'R', 'r', 'nun'), sebut(o, g + '2', 'r', 'nun')] : [dua(b.t, 'r', 'nun'), ...lain], m: t ? sebutMs(o, g + 'R').replace(' itu', '') : besarkan(jamakMs(b.m)), c: [[lbl([s, t ? NAMA_BIL[g + '1'] : 'satu', 'nyala']), t ? `Ini ${NAMA_BIL[g + '1']}.` : 'Ini nama benda. Kebanyakannya jamak taksir yang perlu dihafal.'], [tukar(s, a), t ? (g === 'p' ? 'Ramai perempuan: berakhir dengan alif dan ta.' : o.salim ? 'Ramai lelaki: berakhir dengan waw dan nun.' : 'Perkataan ini ada jamak taksir. Hafalkan.') : `Jamaknya ${A(a)}. Baca kedua-duanya tiga kali.`]] };
     }),
-    G('bilangan-teka', 1, 'Berapa orang?', () => { const o = pick(SALIM), j = pick(BIL), kes = pick(['r', 'n']), k = sebut(o, j, kes), n = { 1: 'Seorang', 2: 'Dua orang', R: 'Tiga orang atau lebih' }; return { q: soalan('Berapa orang yang dimaksudkan?', k), a: n[j[1]], w: Object.values(n).filter(x => x !== n[j[1]]), m: sebutMs(o, j), c: [[lbl([hujung(k, akhirN(j), 'nyala')]), 'Tengok hujung perkataan.'], [jadual(null, ['ـَانِ، ـَيْنِ', 'dua'], ['ـُونَ، ـِينَ', 'ramai lelaki'], ['ـَاتُ، ـَاتِ', 'ramai perempuan']), 'Padankan hujungnya dengan jadual.'], [lbl([hujung(k, akhirN(j)), NAMA_BIL[j]]), `${A(k)}: ${NAMA_BIL[j]}. Jawapannya ${n[j[1]].toLowerCase()}.`]] }; }),
+    G('bilangan-teka', 1, 'Berapa orang?', () => { const o = pick(SALIM), j = pick(BIL), kes = pick(['r', 'n']), k = sebut(o, j, kes), n = { 1: 'Seorang', 2: 'Dua orang', R: 'Tiga orang atau lebih' }; return { q: soalan('Berapa orang yang dimaksudkan?', k), a: n[j[1]], w: Object.values(n).filter(x => x !== n[j[1]]), m: sebutMs(o, j), c: [[lbl([hujung(k, akhirN(j), 'nyala')]), 'Lihat hujung perkataan.'], [jadual(null, ['ـَانِ، ـَيْنِ', 'dua'], ['ـُونَ، ـِينَ', 'ramai lelaki'], ['ـَاتُ، ـَاتِ', 'ramai perempuan']), 'Padankan hujungnya dengan jadual.'], [lbl([hujung(k, akhirN(j)), NAMA_BIL[j]]), `${A(k)}: ${NAMA_BIL[j]}. Jawapannya ${n[j[1]].toLowerCase()}.`]] }; }),
   ],
 }, {
   id: 'al', n: 'ال dan tanwin', ar: 'المَعْرِفَةُ وَالنَّكِرَةُ', aras: 0,

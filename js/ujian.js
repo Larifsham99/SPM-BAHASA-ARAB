@@ -63,15 +63,15 @@ function isian(h, z, E, set) {
 }
 function menjawab(b, E, X) {
   const { K } = X, z = K[E.i], ada = z => dijawab(z, E.j[z.kod]), rupa = z => ada(z) ? 'ada' : '', bil = () => K.filter(ada).length;
-  lukis(`${kepala(E.i, K.length, '<span class="jam" id="jam" role="timer" aria-label="Baki masa"></span>')}<p class="pudar">${b ? '' : 'Kertas penuh. '}${BHG[z.bhg].n}: ${BHG[z.bhg].apa}</p>${bahan(z, X, 0)}
+  lukis(`${kepala(E.i, K.length, '<span class="jam" id="jam" role="timer" aria-label="Baki masa"></span>')}<p class="pudar">${BHG[z.bhg].n}: ${BHG[z.bhg].apa}</p>${bahan(z, X, 0)}
   <section class="kad">${kod(z)}<div class="soal">${z.q}</div><div id="jw"></div></section>
   <div class="kawal"><button class="btn" id="pv" ${E.i ? '' : 'disabled'}>Sebelum</button><button class="btn utama" id="nx" ${E.i === K.length - 1 ? 'disabled' : ''}>Seterusnya</button></div>
   <section class="kad"><div class="baris antara"><h3 id="bl">${bil()} / ${K.length} dijawab</h3><button class="btn" id="hn">Siap. Buka skema</button></div><div id="nv">${senarai(K, E, E.i, rupa)}</div></section>`);
   pasangBahan();
-  const pergi = i => { E.i = i; simpan(); ujian(b); atasSkrin(); }, nav = () => $$('[data-i]').forEach(x => { x.onclick = () => pergi(+x.dataset.i); });
+  const pergi = i => { tik(); E.i = i; simpan(); ujian(b); atasSkrin(); }, nav = () => $$('[data-i]').forEach(x => { x.onclick = () => pergi(+x.dataset.i); });
   isian($('#jw'), z, E, x => { E.j[z.kod] = x; tandaHari(D.skor, kini()); simpan(); $('#bl').textContent = `${bil()} / ${K.length} dijawab`; $('#nv').innerHTML = senarai(K, E, E.i, rupa); nav(); sah = false; $('#hn').textContent = 'Siap. Buka skema'; });
   nav(); $('#pv').onclick = () => pergi(E.i - 1); $('#nx').onclick = () => pergi(E.i + 1);
-  let sah = false; $('#hn').onclick = e => { if (sah) return hantar(b, E, X); sah = true; const n = K.length - bil(); e.target.textContent = n ? `${n} belum dijawab. Buka juga?` : 'Pasti? Jam berhenti'; };
+  let sah = false; $('#hn').onclick = e => { if (sah) { tik(); return hantar(b, E, X); } sah = true; const n = K.length - bil(); e.target.textContent = n ? `${n} belum dijawab. Buka juga?` : 'Pasti? Jam berhenti'; };
   // Jam hanya berjalan semasa kertas dibuka di skrin.
   let dulu = kini(), kali = 0; const tik = () => { const t = kini(), j = $('#jam'); if (!document.hidden) E.guna = (E.guna || 0) + Math.min(5000, t - dulu); dulu = t; const baki = minitKertas(b) * 60 - E.guna / 1000; if (j) j.textContent = baki > 0 ? masa(baki) : 'Masa tamat'; if (++kali % 5 === 0) simpan(); };
   tik(); U.jam = setInterval(tik, 1000);
@@ -111,7 +111,7 @@ function dedah(z, j, t) {
     return `<div class="maklum ${r.b === z.m ? 'ok' : 'x'}"><h3>${z.cara === 'pilih' && r.b < z.m ? `${ada ? 'Salah' : 'Kosong'}. Jawapan ${HURUF[z.a]}.` : kata}</h3>${z.cara === 'pilih' ? `<ol class="langkah">${z.c.map(k => `<li>${k[1]}</li>`).join('')}</ol>` : `<p>${PENUH[z.cara]}: ${z.jwb}</p>${z.sebab ? `<p>${z.sebab}</p>` : ''}`}</div>${z.longgar && ada && banding(j, z.terima) !== 'betul' ? `<div class="tanda"><label><input type="checkbox" id="lg" ${t ? 'checked' : ''}><span>Jawapan saya juga betul. Kamus atau guru mengesahkannya.</span></label></div>` : ''}${z.ms ? `<p class="maksud"><b>Maksud:</b> ${z.ms}</p>` : ''}${z.cara === 'pilih' ? CARA : ''}${kaki(notaSoalan(z.id, z.t), 0)}`;
   }
   const k = z.cara === 'karangan' ? z.tajuk[j?.pilih] : null;
-  return `${!ada ? '<div class="maklum x"><h3>Tiada jawapan.</h3><p>Baca contohnya, kemudian cuba tulis sendiri dalam topik ini.</p></div>' : j.kertas ? '<p class="maklum k">Ambil jawapan yang anda tulis atas kertas, dan bandingkan dengan contoh.</p>' : `<h3>Jawapan anda</h3><div class="tulisan" lang="ar">${z.cara === 'wazan' ? `${selamat(j.kata || '')}\n` : ''}${selamat(j.teks || '')}</div>${hasilSemak(semakAyat(j.teks || '', { ...z.semak, wazan: z.wazan, kata: j.kata || '' }))}`}
+  return `${!ada ? '<div class="maklum x"><h3>Tiada jawapan.</h3><p>Baca contohnya, kemudian cuba tulis sendiri dalam topik ini.</p></div>' : j.kertas ? '<p class="maklum k">Ambil jawapan yang anda tulis atas kertas, dan bandingkan dengan contoh.</p>' : `<h3>Jawapan anda</h3><div class="tulisan" lang="ar" dir="rtl">${z.cara === 'wazan' ? `${selamat(j.kata || '')}\n` : ''}${selamat(j.teks || '')}</div>${hasilSemak(semakAyat(j.teks || '', { ...z.semak, wazan: z.wazan, kata: j.kata || '' }))}`}
   ${z.petunjuk ? `<p class="maksud"><b>Maksud ${{ ayat: 'frasa', jawab: 'soalan', rajah: 'rajah' }[z.cara]}:</b> ${z.petunjuk}</p>` : ''}
   <h3>Contoh jawapan</h3>${z.cara === 'karangan' ? (k ? `<ul class="kunci">${k.perlu.map(([a, m]) => `<li>${A(a)} ${m}</li>`).join('')}</ul><details${ada ? '' : ' open'}><summary>Baca contoh ${k.nf.toLowerCase()}</summary>${teksKarangan(k)}</details>` : '<p>Pilih tajuk yang anda jawab untuk melihat contohnya.</p>') : `<div>${z.contohKata ? `<p class="ar besar" lang="ar" dir="rtl">${z.contohKata}</p>` : ''}${petik(z.contoh)}</div>`}<p class="pudar kecil">Tekan satu ayat untuk melihat maksudnya. Jawapan lain yang betul juga diterima.</p>
   ${ada ? `<h3>Tanda jawapan anda</h3><div id="rb">${rubrik(z, j, t)}</div><p class="pudar kecil">App tidak dapat menyemak tatabahasa. Kalau ragu, pilih markah yang lebih rendah atau tanya guru.</p>` : ''}`;

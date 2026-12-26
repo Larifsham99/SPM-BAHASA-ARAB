@@ -58,7 +58,7 @@ export default [{
       const o = pick(SALIM), j = pick(BIL), t = pick(SIFAT_ORANG.filter(t => t.l !== 'نَاجِح')), kes = pick(['r', 'n', 'j']), k = rangka(kes, j), n = sebut(o, j, kes), a = sifatBil(t, j, kes, 'al');
       const w = ambil([sifatBil(t, j, 'r', 'nun'), ...BIL.filter(b => b !== j).map(b => sifatBil(t, b, kes, 'al'))].filter(x => x !== a), 3);
       return { q: soalan('Pilih kata sifat yang sesuai.', `${temu(k.depan, n)} ${n} ${KOSONG} ${k.ekor}.`), a, w, m: k.ms(sebutMs(o, j, sifatMs(t, j))), c: [
-        [lbl([temu(k.depan, n)], [n, 'kata nama', 'nyala'], [KOSONG, 'sifat'], [k.ekor]), 'Tengok kata nama di depan tempat kosong.'],
+        [lbl([temu(k.depan, n)], [n, 'kata nama', 'nyala'], [KOSONG, 'sifat'], [k.ekor]), 'Lihat kata nama di depan tempat kosong.'],
         [jadual(null, [A('ال') + '?', 'ada'], ['Siapa', NAMA_BIL[j]], ['Kes', `${NAMA_KES[kes]}, tanda ${tandaKes(j, kes)}`]), 'Semak apa yang perlu ditiru.'],
         [lbl([hujung(n, akhirN(j), 'nyala')], [hujung(a, akhirN(j)), 'hujungnya sama']), `Jawapannya ${A(a)}.`]] };
     }),
@@ -154,7 +154,7 @@ export default [{
       const s = org ? sebut(o, j, 'r', 'nun') : `${benda(b, r, 'r', 'nun')} ${sifatBil(t, r || b.p ? 'p1' : 'l1')}`, ms = org ? `${j[1] === '1' ? (o.m === 'anak' ? 'seorang anak' : 'seorang ' + o.m) : j[1] === '2' ? 'dua orang ' + o.m : 'para ' + o.m}${j[0] === 'l' ? ' lelaki' : ' perempuan'}` : `${r ? jamakMs(b.m) : b.m} yang ${t.m}`;
       const w = shuffle([...new Set(Object.values(T))].filter(x => x !== a && !(org && j === 'lR' && x === T.p1))).slice(0, 3);
       return { q: soalan(`Pilih kata tunjuk yang sesuai (${jauh ? 'jauh: itu' : 'dekat: ini'}).`, `${KOSONG} ${s}.`), a, w, m: `${jauh ? 'Itu' : 'Ini'} ${ms.replace('para anak', 'anak-anak')}.`, c: [
-        [lbl([KOSONG, '?', 'nyala'], [s, org ? NAMA_BIL[j] : r ? 'benda yang banyak' : b.p ? 'satu benda (perempuan)' : 'satu benda (lelaki)']), 'Tengok kata nama selepas tempat kosong.'],
+        [lbl([KOSONG, '?', 'nyala'], [s, org ? NAMA_BIL[j] : r ? 'benda yang banyak' : b.p ? 'satu benda (perempuan)' : 'satu benda (lelaki)']), 'Lihat kata nama selepas tempat kosong.'],
         [jadual(null, ...Object.entries(T).filter(([k]) => k !== 'pR').map(([k, v]) => [{ l1: 'satu lelaki', p1: 'satu perempuan, benda banyak', l2: 'dua lelaki', p2: 'dua perempuan', lR: 'ramai orang' }[k], v])), 'Padankan dengan jadual.'],
         [lbl([a, 'sesuai', 'jadi'], [s]), `Jawapannya ${A(a)}.`]] };
     }),
@@ -168,14 +168,14 @@ export default [{
     G('ganti-fiil', 1, 'Kata ganti ikut fi\'il', () => {
       const v = pick(KERJA.filter(v => !v.r)), d = pick(DIRI), k = mudhari(v, d), w = shuffle([...new Set(DIRI.filter(x => mudhari(v, x) !== k).map(x => DHAMIR[x]))].filter(x => !DIRI.some(y => DHAMIR[y] === x && mudhari(v, y) === k))).slice(0, 3), sah = DIRI.filter(x => mudhari(v, x) === k), a = DHAMIR[d];
       return { q: soalan('Pilih kata ganti yang sesuai.', `${KOSONG} ${k} ${v.o[0]}.`), a, w, m: `${besarkan(MAKSUD_DIRI[d].replace(/ \(.*/, ''))} ${v.m} ${v.o[1]}.`, c: [
-        [lbl([KOSONG], [k, 'fi\'il', 'nyala'], [v.o[0]]), 'Tengok huruf depan dan hujung fi\'il.'],
+        [lbl([KOSONG], [k, 'fi\'il', 'nyala'], [v.o[0]]), 'Lihat huruf depan dan hujung fi\'il.'],
         [jadual(null, ['أَنَا', mudhari(v, 'ana')], ['نَحْنُ', mudhari(v, 'nahnu')], ['هُمْ', mudhari(v, 'hum')], ['هُنَّ', mudhari(v, 'hunna')], ['أَنْتِ', mudhari(v, 'anti')], ['أَنْتُمْ', mudhari(v, 'antum')]), 'Setiap kata ganti ada bentuk fi\'ilnya.'],
         [lbl([a, 'sesuai', 'jadi'], [k]), sah.length > 1 ? `Bentuk ini digunakan untuk ${[...new Set(sah.map(x => DHAMIR[x]))].map(x => A(x)).join(' dan ')}. Dalam pilihan, yang ada ialah ${A(a)}.` : `Hanya ${A(a)} yang sepadan.`]] };
     }),
     G('ganti-silap', 2, 'Betulkan kata tunjuk yang silap', () => {
       const b = pick(BENDA), t = sesuai(b), r = pick([0, 1]), n = benda(b, r), sf = sifatBil(t, r || b.p ? 'p1' : 'l1'), a = r || b.p ? 'هَذِهِ' : 'هَذَا', x = r ? 'هَؤُلَاءِ' : b.p ? 'هَذَا' : 'هَذِهِ', w = r ? ['هَذَا', 'هَاتَانِ'] : ['هَؤُلَاءِ', 'هَذَانِ'];
       return { q: soalan('Perkataan bergaris silap. Pilih yang betul.', `<u>${x}</u> ${n} ${sf}.`), a, w, m: `${besarkan(r ? jamakMs(b.m) : b.m)} ini ${t.m}.`, c: [
-        [lbl([x, 'silap', 'buang'], [n, r ? 'benda yang banyak' : b.p ? 'perempuan' : 'lelaki', 'nyala'], [sf]), `Tengok ${A(n)}.`],
+        [lbl([x, 'silap', 'buang'], [n, r ? 'benda yang banyak' : b.p ? 'perempuan' : 'lelaki', 'nyala'], [sf]), `Lihat ${A(n)}.`],
         [lbl([a, 'betul', 'jadi'], [n], [sf]), r ? `${A('هَؤُلَاءِ')} untuk manusia sahaja. Benda yang banyak guna ${A('هَذِهِ')}.` : `Kata tunjuknya mesti ${b.p ? 'perempuan' : 'lelaki'}: ${A(a)}.`]] };
     }),
   ],

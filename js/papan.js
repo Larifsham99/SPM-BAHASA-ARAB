@@ -5,7 +5,7 @@ import { NAMA_BARIS } from './arab.js';
 export const BARISAN = ['أإآؤئءىة', 'ابتثجحخد', 'ذرزسشصضط', 'ظعغفقكلم', 'نهوي،.؟'], HARAKAT = '\u064e\u0650\u064f\u0652\u064b\u064d\u064c\u0651';
 const NAMA = { '،': 'koma', '.': 'noktah', '؟': 'tanda soal', 'ء': 'hamzah', 'ى': 'alif maqsurah', 'ة': 'ta marbutah' };
 const PADAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg>';
-let kotak = null, medan = null, ulang = 0, baris = false;
+let kotak = null, medan = null, ulang = 0, baris = false, jari = false, tunda = 0;
 
 // Sisip teks di kedudukan kursor, dan padam satu tanda atau satu huruf. Dipisahkan supaya boleh diuji.
 export const sisip = (s, a, b, x) => ({ s: s.slice(0, a) + x + s.slice(b), k: a + x.length });
@@ -13,7 +13,7 @@ export const padam = (s, a, b) => a !== b ? { s: s.slice(0, a) + s.slice(b), k: 
 
 function ubah(f) {
   if (!medan || medan.disabled) return; const { s, k } = f(medan.value, medan.selectionStart ?? medan.value.length, medan.selectionEnd ?? medan.value.length);
-  if (medan.maxLength > 0 && s.length > medan.maxLength) return; medan.value = s; medan.setSelectionRange(k, k); medan.dispatchEvent(new Event('input', { bubbles: true }));
+  if (medan.maxLength > 0 && s.length > medan.maxLength) return; medan.value = s; medan.setSelectionRange(k, k); if (k === s.length) medan.scrollTop = medan.scrollHeight; medan.dispatchEvent(new Event('input', { bubbles: true }));
 }
 const tekan = x => ubah((s, a, b) => sisip(s, a, b, x)), hapus = () => ubah(padam);
 function lukis() {
@@ -43,14 +43,19 @@ export function buka(m) {
     kotak.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c && b.dataset.c !== 'hapus') perintah(b.dataset.c); else if (e.detail === 0) b.dataset.h ? tekan(b.dataset.h) : hapus(); }); // detail 0: ditekan dengan papan kekunci atau pembaca skrin
     document.body.append(kotak);
   }
-  lukis(); document.body.classList.add('ada-papan'); tinggi();
-  requestAnimationFrame(() => { if (medan) medan.scrollIntoView({ block: 'center' }); });
+  lukis(); document.body.classList.add('ada-papan'); tinggi(); pemerhati?.observe(document.body, { childList: true, subtree: true });
+  // Letakkan medan di tengah ruang yang tinggal di atas papan kekunci, supaya jawapan sentiasa kelihatan.
+  requestAnimationFrame(() => { if (!medan || !kotak) return; const r = (medan.closest('.medan') || medan).getBoundingClientRect(), ruang = innerHeight - kotak.offsetHeight; scrollBy(0, r.top - Math.max(64, (ruang - r.height) / 2)); });
 }
-export function tutup() { clearTimeout(ulang); kotak?.remove(); kotak = medan = null; document.body.classList.remove('ada-papan'); }
+export function tutup() { clearTimeout(ulang); clearTimeout(tunda); pemerhati?.disconnect(); kotak?.remove(); kotak = medan = null; document.body.classList.remove('ada-papan'); }
+// Medan yang ditinggalkan: tutup papan, tetapi hanya selepas jari diangkat. Kalau tidak, butang yang sedang ditekan beralih tempat.
+function tinggal() { clearTimeout(tunda); tunda = setTimeout(() => { if (!medan || document.activeElement === medan || kotak?.contains(document.activeElement)) return; if (jari) return tinggal(); tutup(); }, 120); }
+const pemerhati = globalThis.MutationObserver && new MutationObserver(() => { if (medan && !medan.isConnected) tutup(); }); // skrin bertukar semasa menaip
+if (globalThis.addEventListener && globalThis.document) { addEventListener('pointerdown', () => { jari = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { jari = false; }, true); }
 // Pasang pada satu medan. guna(): 'app' atau 'telefon'. tukar(x) dipanggil bila pelajar memilih papan yang lain.
 export function pasang(m, guna, tukar) {
   const set = () => { m.setAttribute('inputmode', guna() === 'app' ? 'none' : 'text'); };
-  set(); m.addEventListener('focus', () => { set(); if (guna() === 'app') buka(m); });
+  set(); m.addEventListener('focus', () => { set(); if (guna() === 'app') buka(m); }); m.addEventListener('blur', () => { if (medan === m) tinggal(); });
   m.addEventListener('papantelefon', () => { tukar('telefon'); set(); m.blur(); setTimeout(() => m.focus(), 60); });
 }
 export const sedangBuka = () => !!kotak;

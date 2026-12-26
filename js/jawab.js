@@ -82,7 +82,7 @@ export function tulis(h, z, { draf, siap, ubah, hantar }) {
       s.onclick = () => { d.buka = 1; d.tanda = z.tanda.map(() => false); ubah(d); lukis(); h.scrollIntoView({ block: 'start' }); }; return;
     }
     const S = semakAyat(d.teks, { ada: z.ada, min: z.min, wazan: z.wazan, kata: d.kata });
-    h.innerHTML = `<div class="susun"><h3>Tulisan anda</h3><div class="tulisan" lang="ar">${z.wazan ? `${selamat(d.kata)}\n` : ''}${selamat(d.teks)}</div>${hasilSemak(S)}<p class="pudar kecil">App menyemak panjang, frasa dan ejaan hamzah yang biasa sahaja. Tatabahasa perlu anda bandingkan sendiri dengan contoh, atau tunjukkan kepada guru.</p>
+    h.innerHTML = `<div class="susun"><h3>Tulisan anda</h3><div class="tulisan" lang="ar" dir="rtl">${z.wazan ? `${selamat(d.kata)}\n` : ''}${selamat(d.teks)}</div>${hasilSemak(S)}<p class="pudar kecil">App menyemak panjang, frasa dan ejaan hamzah yang biasa sahaja. Tatabahasa perlu anda bandingkan sendiri dengan contoh, atau tunjukkan kepada guru.</p>
       <h3>Contoh jawapan</h3><div>${z.jwb}</div><h3>Tanda yang sudah anda buat</h3><div class="tanda">${z.tanda.map((t, i) => `<label><input type="checkbox" data-t="${i}" ${d.tanda[i] ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
       <div class="baris"><button type="button" class="btn utama" data-siap>${siap}</button><button type="button" class="btn" data-ubah>Baiki tulisan saya</button></div></div>`;
     $$('[data-t]', h).forEach(c => { c.onchange = () => { d.tanda[+c.dataset.t] = c.checked; ubah(d); }; });

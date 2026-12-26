@@ -15,6 +15,10 @@ const TATWIL = /[\u0640\u200c-\u200f\u202a-\u202e\u2066-\u2069]/g;
 export const ringkas = s => buang(s.replace(TATWIL, '')).replace(/[.،؛:!؟?"'“”«»()\[\]\-–]/g, ' ').replace(/\s+/g, ' ').trim();
 // Bentuk longgar: hamzah, ta marbutah dan alif maqsurah disamakan. Dipakai untuk membezakan "salah ejaan" daripada "salah perkataan".
 export const longgar = s => ringkas(s).replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ء/g, '');
+// Perkataan tanpa baris akhirnya (i'rab). Baris di dalam dikekalkan supaya مِنْ tidak disangka مَنْ.
+export const tanpaIrab = k => kemas(k).replace(/\u064bا$/, '').replace(/\u064bى$/, 'َى').replace(/[\u064b-\u0650\u0652]+$/, '');
+// Batang untuk mencari dalam kamus: tanpa i'rab, tanpa ال, tanpa shaddah huruf syamsiyyah.
+export const batang = k => tanpaIrab(k).replace(/^ال\u0650?(?=[^\u064b-\u0652]{1})(?=..)/, '').replace(/^(.)\u0651/, '$1').replace(/^ا[\u064e-\u0650]/, 'ا');
 const tanpaAl = s => s.split(' ').map(k => k.replace(/^(ال)(?=..)/, '')).join(' ');
 // 'betul', 'ejaan' (perkataan betul, ejaan silap) atau 'salah'. terima: satu atau beberapa jawapan berbaris.
 export function banding(ditulis, terima, { al = true } = {}) {

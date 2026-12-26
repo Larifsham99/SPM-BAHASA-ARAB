@@ -1,5 +1,5 @@
 // Alat skrin yang dikongsi oleh semua halaman.
-import { A, adaArab, ringkas, longgar } from './arab.js';
+import { A, adaArab, kemas, ringkas, tanpaIrab, batang } from './arab.js';
 import { PRA, TOPIK, T, SOALAN } from './isi.js';
 import { TEMA } from './bahan/kosa.js';
 import { tutup as tutupPapan } from './papan.js';
@@ -31,17 +31,26 @@ export function bukaMaksud(e) {
 // ---------- istilah ----------
 export const daftar = L => `<dl class="kamus">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 export const ISTILAH = [...PRA, ...TOPIK].flatMap(t => t.kamus).filter((z, i, a) => a.findIndex(q => teksBiasa(q[0]) === teksBiasa(z[0])) === i).map(([a, b]) => ({ a, b, k: teksBiasa(a) })).sort((x, y) => adaArab(x.k) - adaArab(y.k) || x.k.localeCompare(y.k, 'ms'));
-// Perkataan kosa kata, dicari tanpa baris dan tanpa ال. Perkataan yang ejaan ringkasnya sama dengan yang lain tidak dipakai supaya maksudnya tidak tersilap.
-const tanpaAl = s => ringkas(s).replace(/^ال(?=...)/, ''), PETA = new Map();
-for (const z of TEMA.flatMap(t => t.kata)) for (const x of [z.a, z.j].filter(Boolean)) { const k = tanpaAl(x); if (k.length > 2 && !k.includes(' ')) PETA.set(k, PETA.has(k) && PETA.get(k)?.m !== z.m ? null : { a: x, m: x === z.j ? `${z.m} (ramai)` : z.m }); }
-const cariKata = k => { const s = tanpaAl(k), L = [s, s.replace(/^[وف](?=...)/, ''), s.replace(/^[وف]?[بلك](?=ال|...)/, '')].flatMap(x => { const y = x.replace(/^ال(?=...)/, ''); return [y, y.replace(/ا$/, '')]; }); for (const x of L) if (PETA.get(x)) return PETA.get(x); };
-// Bantuan perkataan dalam soalan: istilah nahu, kemudian kosa kata dalam ayat.
-export function perkataan(html, kosa = true) {
-  const s = teksBiasa(html), kecil = s.toLowerCase(), I = ISTILAH.filter(z => adaArab(z.k) ? ` ${longgar(s)} `.includes(` ${longgar(z.k)} `) : z.k.length > 2 && new RegExp(`(^|[^a-z'-])${z.k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z'-])`).test(kecil)).slice(0, 6).map(z => [z.a, z.b]);
-  const K = kosa ? [...new Map((s.match(/[\u0621-\u0652\u0670]{3,}/g) || []).map(cariKata).filter(Boolean).map(z => [z.a, z])).values()].slice(0, 8).map(z => [A(z.a), z.m]) : [];
-  return [...I, ...K];
+// Kosa kata dicari ikut batangnya, dengan baris. Dua perkataan yang batangnya sama tetapi maksudnya lain tidak dipakai, supaya maksud yang diberi tidak tersilap.
+const PETA = new Map();
+for (const z of TEMA.flatMap(t => t.kata)) for (const x of [z.a, z.j].filter(k => k && !k.includes(' '))) { const k = batang(x), m = x === z.j ? `${z.m} (ramai)` : z.m; PETA.set(k, PETA.has(k) && PETA.get(k)?.m !== m ? null : { a: x, m }); }
+// Huruf sambung di depan: وَ dan فَ, kemudian بِ, لِ dan كَ. Dalam لِل, alif bagi ال digugurkan.
+const cariKata = k => {
+  const L = [k], tambah = x => { if (ringkas(x).length > 2) L.push(x); }; if (/^[وف]\u064e/.test(k)) tambah(k.slice(2)); for (const x of [...L]) if (/^[بلك][\u064e\u0650]/.test(x)) tambah(x.slice(2).replace(/^ل(?![\u064b-\u0652])/, ''));
+  for (const x of L) { const z = PETA.get(batang(x)); if (z) return z; }
+};
+// Istilah Arab: kata tugas seperti مَنْ dan عَمَّ mesti sama hingga baris akhirnya; yang lain boleh berubah i'rab. Perkataan tanpa baris akhir ialah acuan wazan, bukan istilah.
+const pecah = s => s.match(/[\u0621-\u0652\u0670]+/g) || [], tetap = k => kemas(k).replace(/\u0650$/, '\u0652'), berubah = k => /[^\u064b-\u0652\u0670اىيوـ]$/.test(k) ? `${k}?` : tanpaIrab(k);
+for (const z of ISTILAH) { z.tanya = z.b.startsWith('Kata tanya'); if (adaArab(z.k)) { z.p = pecah(z.k); z.f = z.p.length === 1 && !/[\u064b-\u064d]ا?$/.test(z.k) && !z.k.startsWith('ال') ? tetap : berubah; z.p = z.p.map(z.f); } }
+const ada = (L, z) => { const K = L.map(z.f); return K.some((_, i) => z.p.every((p, j) => K[i + j] === p)); };
+// Bantuan perkataan dalam soalan: istilah nahu, kemudian kosa kata dalam ayat. Bantuan yang menyebut jawapannya tidak ditunjuk.
+export function perkataan(html, jawapan = '', kosa = true) {
+  const s = teksBiasa(html), kecil = s.toLowerCase(), L = pecah(s), J = kemas(teksBiasa(jawapan)).toLowerCase();
+  const I = ISTILAH.filter(z => (!z.tanya || s.includes('؟')) && (z.p ? ada(L, z) : z.k.length > 2 && new RegExp(`(^|[^a-z'-])${z.k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z'-])`).test(kecil)));
+  const tugas = new Set(I.filter(z => z.f === tetap).map(z => z.p[0])), K = kosa ? [...new Map(L.filter(k => !tugas.has(tetap(k))).map(cariKata).filter(Boolean).map(z => [z.a, z])).values()] : [], sama = new Set(K.map(z => batang(z.a)));
+  return [...I.filter(z => !(z.p?.length === 1 && z.f === berubah && sama.has(batang(z.k)))).slice(0, 6).map(z => [z.a, z.b]), ...K.slice(0, 8).map(z => [A(z.a), z.m])].filter(z => !(J.length > 2 && kemas(teksBiasa(z.join(' '))).toLowerCase().includes(J)));
 }
-export const susah = (html, kosa) => { const L = perkataan(html, kosa); return L.length ? `<details class="susah"><summary>Ada perkataan yang tidak faham?</summary>${daftar(L)}</details>` : ''; };
+export const susah = (html, jawapan, kosa) => { const L = perkataan(html, jawapan, kosa); return L.length ? `<details class="susah"><summary>Ada perkataan yang tidak faham?</summary>${daftar(L)}</details>` : ''; };
 
 // ---------- nota kaki ----------
 export const barisNota = L => `<ol class="nk">${L.map(z => `<li${z.awas ? ' class="awas"' : ''}><div>${z.awas ? '<b class="aw">Awas.</b> ' : ''}<span class="hk">${z.h}</span><span class="ch">${z.c}</span></div></li>`).join('')}</ol>`;

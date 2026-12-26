@@ -22,11 +22,11 @@ export const maksudAwal = z => z.m && /[.!?]$/.test(teksBiasa(z.m)) && !BOCOR.te
 
 function kataTerang(z, p, betul) {
   if (betul) return 'Betul.'; if (z.jenis === 'pilih') return `Salah. Jawapan ${HURUF[z.a]}.`;
-  if (z.jenis === 'taip' && banding(p, z.terima) === 'ejaan') return 'Hampir betul. Ejaannya perlu dibaiki.';
-  if (z.jenis === 'baris') { const n = barisBetul(z, p).filter(x => !x).length; return `Belum tepat. ${n} huruf perlu dibaiki.`; }
-  return z.jenis === 'susun' ? 'Belum tepat. Susunannya silap.' : 'Belum tepat.';
+  if (z.jenis === 'taip' && banding(p, z.terima) === 'ejaan') return 'Hampir betul. Ejaannya perlu dibaiki. Jawapannya:';
+  if (z.jenis === 'baris') { const n = barisBetul(z, p).filter(x => !x).length; return `Belum tepat. ${n} huruf perlu dibaiki. Jawapannya:`; }
+  return z.jenis === 'susun' ? 'Susunannya belum tepat. Jawapannya:' : 'Belum tepat. Jawapannya:';
 }
-export const terang = (z, p, betul) => `<div class="maklum ${betul ? 'ok' : 'x'}" role="status"><h3>${kataTerang(z, p, betul)}</h3>${betul || z.jenis === 'pilih' ? '' : `<p>Jawapannya:</p><div>${z.jwb}</div>`}<ol class="langkah">${z.s.map(s => `<li>${s}</li>`).join('')}</ol></div>${z.m ? `<p class="maksud"><b>Maksud:</b> ${z.m.replace(/^Maksud(nya)?: /, '')}</p>` : ''}${CARA}${kaki(notaSoalan(z.id, z.t), !betul)}`;
+export const terang = (z, p, betul) => `<div class="maklum ${betul ? 'ok' : 'x'}" role="status"><h3>${kataTerang(z, p, betul)}</h3>${betul || z.jenis === 'pilih' ? '' : `<div class="${z.panjang ? 'jwb-panjang' : 'besar'}">${z.jwb}</div>`}<ol class="langkah">${z.s.map(s => `<li>${s}</li>`).join('')}</ol></div>${z.m ? `<p class="maksud"><b>Maksud:</b> ${z.m.replace(/^Maksud(nya)?: /, '')}</p>` : ''}${CARA}${kaki(notaSoalan(z.id, z.t), !betul)}`;
 // Soalan dilaporkan bersama benihnya, supaya soalan yang sama boleh dijana semula.
 export const pasangLapor = (z, rujuk, p) => borang($('#lapor'), { rujuk, bank: BANK, soalan: teks(`${z.f} ${z.q}`), pilihan: (z.o || []).map(o => teks(String(o))), jawapan: z.o ? HURUF[z.a] : teks(z.jwb), dipilih: p == null ? null : z.o ? HURUF[p] : typeof p === 'string' ? p : Array.isArray(p) ? p.join(' / ') : null });
 
@@ -41,7 +41,7 @@ function latih(tajuk, balik, ambil, jumlah, { ulang, bantu, x } = {}) {
   const tunjuk = () => {
     const p = S.dijawab, dedah = p != null, betul = dedah && nilai(z, p), M = !dedah && maksudAwal(z), P = z.s.slice(0, -1);
     lukis(`${kepala(balik, 'Keluar dari latihan', S.i, jumlah)}<p class="pudar">${tajuk}</p>
-    <section class="kad">${z.f}<div class="soal">${z.q}</div>${M && bantu ? `<p class="maksud"><b>Maksud:</b> ${z.m}</p>` : ''}${dedah || /^sinonim-|^alat-(maksud|taip)|^jenis-/.test(z.id) ? '' : susah(z.q)}<div id="jw">${z.jenis === 'pilih' ? pilihan(z, p, dedah) : ''}</div>
+    <section class="kad">${z.f}<div class="soal">${z.q}</div>${M && bantu ? `<p class="maksud"><b>Maksud:</b> ${z.m}</p>` : ''}${dedah || /^sinonim-|^alat-(maksud|taip)|^jenis-/.test(z.id) ? '' : susah(z.q, z.jwb, z.id !== 'ayat-tepat')}<div id="jw">${z.jenis === 'pilih' ? pilihan(z, p, dedah) : ''}</div>
     ${dedah ? '' : `<div class="tolong"><ol class="langkah" id="pt"></ol><div class="bar-alat">${P.length ? '<button class="btn kecil" id="bp">Beri petunjuk</button>' : ''}${M && !bantu ? '<button class="btn kecil" id="mk">Maksud ayat</button>' : ''}</div></div>${CARA}${kaki(notaSoalan(g.id, g.t))}`}</section>
     ${dedah ? `${terang(z, p, betul)}${betul && S.dibantu ? '<p class="pudar">Betul dengan bantuan. Guli masuk bila anda menjawab sendiri.</p>' : ''}<div class="kawal"><button class="btn utama" id="nx">${S.i + 1 === jumlah ? 'Lihat skor' : 'Soalan seterusnya'}</button></div>${LAPOR}` : ''}`);
     if (z.jenis !== 'pilih') pasangJawab($('#jw'), z, { p, draf: S.draf, dedah, betul: dedah && z.jenis === 'baris' ? barisBetul(z, p) : null, ubah: d => { S.draf = d; jaga(); }, hantar: jawab });

@@ -60,12 +60,12 @@ export function nota() {
 }
 
 // ---------- petikan dan contoh karangan ----------
-const barisBaca = (h, a, m, kanan = '') => `<li><a href="${h}"><span class="dua"><span class="ar" lang="ar" dir="rtl">${a}</span><span class="pudar">${m}</span></span>${kanan ? `<span class="pudar">${kanan}</span>` : ''}</a></li>`;
+const barisBaca = (h, a, m) => `<li><a href="${h}"><span class="dua"><span class="ar" lang="ar" dir="rtl">${a}</span><span class="pudar">${m}</span></span></a></li>`;
 export function baca() {
   lukis(`${balikKe('#laluan', 'Laman utama')}<h1>Baca dan tiru</h1><p>Tekan satu ayat untuk melihat maksudnya. Semuanya ditulis khas untuk app ini.</p>
   <section class="kad"><h2>Petikan kefahaman</h2><ul class="ringkas">${PETIKAN.map(p => barisBaca(`#petikan-${p.id}`, p.tajuk, p.ms)).join('')}</ul></section>
   <section class="kad"><h2>Karangan 40 patah perkataan</h2><ul class="ringkas">${RAJAH.map(r => barisBaca(`#rajah-${r.id}`, r.tajuk, r.ms)).join('')}</ul></section>
-  <section class="kad"><h2>Karangan 120 patah perkataan</h2><ul class="ringkas">${KARANGAN.map(k => barisBaca(`#karangan-${k.id}`, k.tajuk, k.ms, FORMAT[k.format].n)).join('')}</ul></section>
+  <section class="kad"><h2>Karangan 120 patah perkataan</h2><ul class="ringkas">${KARANGAN.map(k => barisBaca(`#karangan-${k.id}`, k.tajuk, `${FORMAT[k.format].n}: ${k.ms}`)).join('')}</ul></section>
   <section class="kad"><h2>Frasa untuk karangan</h2><p class="pudar">Hafal dua daripada setiap kumpulan.</p>${FRASA_KARANGAN.map(f => `<details><summary>${f.n}</summary>${barisKosa(f.isi.map(([a, m]) => ({ a, m })))}</details>`).join('')}</section>`);
 }
 // Tiga cara membaca: berbaris, tanpa baris seperti buku biasa, dan ayat demi ayat dengan maksudnya.
@@ -79,7 +79,7 @@ export function petikan(id) {
   const p = PETIKAN.find(p => p.id === id); if (!p) return baca();
   lukis(`${kembali()}<h1><span class="ar" lang="ar" dir="rtl">${p.tajuk}</span></h1><p>${p.ms}</p><section class="kad" id="tk"></section>
   <section class="kad"><h2>Perkataan dalam petikan</h2>${barisKosa(p.kata.map(([a, m]) => ({ a, m })))}</section>
-  <section class="kad"><h2>Soalan</h2><p class="pudar">Jawab dalam hati, kemudian buka jawapannya.</p>${p.soal.map(s => `<details><summary><span class="ar" lang="ar" dir="rtl">${s.q}</span></summary><p class="pudar">${s.m}</p>${petik([[s.j, s.mj]])}</details>`).join('')}</section><div><a class="btn utama" href="#latih-faham">Latih kefahaman</a></div>`);
+  <section class="kad"><h2>Soalan</h2><p class="pudar">Jawab dalam hati, kemudian buka jawapannya.</p>${p.soal.map(s => `<details><summary dir="rtl"><span class="ar" lang="ar">${s.q}</span></summary><p class="pudar">${s.m}</p>${petik([[s.j, s.mj]])}</details>`).join('')}</section><div><a class="btn utama" href="#latih-faham">Latih kefahaman</a></div>`);
   teksBaca($('#tk'), p.teks.map(L => ({ L })));
 }
 export function rajah(id) {
