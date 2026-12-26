@@ -3,7 +3,7 @@ import { A, adaArab, belah, cantum, kemas, banding, NAMA_BARIS, SHADDAH, SUKUN }
 import { semakAyat, bilKata } from './ejaan.js';
 import { D, simpan } from './simpan.js';
 import { $, $$, HURUF, teksBiasa, selamat } from './ui.js';
-import { pasang as pasangPapan, HARAKAT } from './papan.js';
+import { pasang as pasangPapan, tutup, HARAKAT } from './papan.js';
 
 // ---------- pilih ----------
 const arabSaja = o => adaArab(o) && !/[A-Za-z]/.test(teksBiasa(o));
@@ -15,9 +15,11 @@ export const medan = (label, nama, { nilai = '', baris = 2, satu = 0, had = 0, c
 export function pasangMedan(h, ubah) {
   const kira = m => { const b = $(`[data-bil="${m.dataset.m}"]`, h); if (!b) return; const n = bilKata(m.value), had = +b.dataset.had; b.textContent = `${n} / ${had} patah perkataan`; b.classList.toggle('cukup', n >= had); };
   const label = () => $$('[data-tukar]', h).forEach(b => { b.textContent = D.papan === 'app' ? 'Guna papan kekunci telefon' : 'Guna papan kekunci app'; });
-  const tukar = x => { D.papan = x; simpan(); label(); };
-  $$('[data-m]', h).forEach(m => { if (m.disabled) return; kira(m); pasangPapan(m, () => D.papan, tukar); m.addEventListener('input', () => { kira(m); ubah(m.dataset.m, m.value); }); });
-  $$('[data-tukar]', h).forEach(b => { b.onclick = () => { const m = $('[data-m]', b.closest('.medan')); m.blur(); tukar(D.papan === 'app' ? 'telefon' : 'app'); m.setAttribute('inputmode', D.papan === 'app' ? 'none' : 'text'); m.focus(); }; });
+  // Pilihan papan kekunci berlaku untuk semua medan dalam soalan ini, bukan medan yang sedang ditaip sahaja.
+  const M = $$('[data-m]', h).filter(m => !m.disabled), mod = m => m.setAttribute('inputmode', D.papan === 'app' ? 'none' : 'text'); let akhir = M.at(-1);
+  const tukar = x => { D.papan = x; simpan(); label(); M.forEach(mod); };
+  M.forEach(m => { kira(m); pasangPapan(m, () => D.papan, tukar); m.addEventListener('focus', () => { akhir = m; }); m.addEventListener('input', () => { kira(m); ubah(m.dataset.m, m.value); }); });
+  $$('[data-tukar]', h).forEach((b, i, L) => { b.hidden = i < L.length - 1; b.onclick = () => { akhir.blur(); tutup(); tukar(D.papan === 'app' ? 'telefon' : 'app'); akhir.focus(); }; }); // tutup dahulu: dua papan kekunci serentak menutup jawapan
   label();
 }
 
