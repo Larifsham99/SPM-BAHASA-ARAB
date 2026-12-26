@@ -43,7 +43,7 @@ const ASAS_JAR = [
   ['هَذِهِ الهَدِيَّةُ', 'لِ', 'المُعَلِّمَةِ', 'Hadiah ini <b>untuk</b> guru perempuan itu.'], ['العِلْمُ', 'كَ', 'النُّورِ', 'Ilmu itu <b>seperti</b> cahaya.'], ['خَرَجَ الطُّلَّابُ', 'مِنْ', 'القَاعَةِ', 'Para pelajar keluar <b>dari</b> dewan.'], ['وَضَعْتُ القَلَمَ', 'عَلَى', 'الكِتَابِ', 'Saya meletakkan pen <b>di atas</b> buku.'],
 ];
 // Dua huruf yang boleh bertukar tempat dalam sesetengah ayat tidak diletakkan bersama sebagai pilihan.
-const KEMBAR = { 'إِلَى': 'لِ', 'لِ': 'إِلَى', 'فِي': 'بِ', 'بِ': 'فِي' };
+const KEMBAR = { 'إِلَى': ['لِ'], 'لِ': ['إِلَى'], 'فِي': ['بِ'], 'بِ': ['فِي', 'عَلَى'] };
 const MAKSUD_JAR = { 'إِلَى': 'ke', 'عَلَى': 'di atas', 'فِي': 'di dalam', 'مِنْ': 'dari', 'عَنْ': 'tentang', 'بِ': 'dengan', 'لِ': 'untuk', 'كَ': 'seperti' };
 
 // ---------- zharaf ----------
@@ -103,7 +103,7 @@ export default [{
   ],
   soalan: [
     G('jar-maksud', 1, 'Pilih huruf jar ikut maksud', () => {
-      const [d, h, n, ms] = pick(ASAS_JAR), a = paparJar(h), w = shuffle(Object.keys(MAKSUD_JAR).filter(x => x !== h && x !== KEMBAR[h])).slice(0, 3).map(paparJar);
+      const [d, h, n, ms] = pick(ASAS_JAR), a = paparJar(h), w = shuffle(Object.keys(MAKSUD_JAR).filter(x => x !== h && !KEMBAR[h]?.includes(x))).slice(0, 3).map(paparJar);
       return { q: soalan(`${ms}<br>Pilih huruf jar yang sesuai.`, `${d} ${KOSONG} ${n}.`), a, w, c: [[jadual(null, ...Object.entries(MAKSUD_JAR).map(([k, v]) => [paparJar(k), v])), `Cari perkataan Arab untuk "${MAKSUD_JAR[h]}".`], [lbl([d], [jarkan(h, n), MAKSUD_JAR[h], 'jadi']), `Jawapannya ${A(a)}${h.length === 2 ? ', ditulis bersambung' : ''}: ${A(jarkan(h, n))}.`]] };
     }),
     G('jar-tabiri', 1, 'Huruf jar yang tetap', () => {
@@ -120,7 +120,7 @@ export default [{
     }),
     G('jar-susun', 2, 'Susun ayat dengan huruf jar', () => {
       const t = pick(TABIRI.filter(t => t[1].length > 2 && !t[3].includes(' '))), [y, h, d, n, , ms] = t, hh = temu(h, n), D = d.split(' ');
-      return { jenis: 'susun', q: soalan(`Susun jadi ayat: <b>${ms}</b>`), kata: [y, ...D, hh, n], c: [[lbl([y, 'fi\'il', 'nyala']), 'Mulakan dengan kata kerja.'], [lbl([y], [d, 'pembuat', 'nyala']), 'Kemudian pembuatnya.'], [lbl([y], [d], [hh, 'huruf jar', 'jadi'], [hujung(n), 'majrur']), 'Huruf jar mesti rapat di depan kata namanya.']] };
+      return { jenis: 'susun', q: soalan(`Susun jadi ayat. Mulakan dengan kata kerja.<br><b>${ms}</b>`), kata: [y, ...D, hh, n], terima: [[y, hh, n, ...D]], c: [[lbl([y, 'fi\'il', 'nyala']), 'Mulakan dengan kata kerja.'], [lbl([y], [d, 'pembuat', 'nyala']), 'Kemudian pembuatnya.'], [lbl([y], [d], [hh, 'huruf jar', 'jadi'], [hujung(n), 'majrur']), 'Huruf jar mesti rapat di depan kata namanya.']] };
     }),
   ],
 }, {
@@ -151,6 +151,6 @@ export default [{
       return { q: soalan('Pilih bentuk yang betul.', `${d} ${z} ${KOSONG}.`), a, w, m: ms(S1[0].toLowerCase() + S1.slice(1)), c: [[lbl([d], [hujung(z, 1, 'nyala'), `zharaf: ${m}`], [KOSONG, 'mudhaf ilaih']), 'Tempat kosong datang selepas zharaf, jadi majrur.'], [lbl([z], [hujung(a, akhirN(j)), `tanda: ${tandaKes(j, 'j')}`]), `Untuk ${NAMA_BIL[j]}, tanda majrur ialah ${tandaKes(j, 'j')}. Jawapannya ${A(a)}.`]] };
     }),
     G('zharaf-ayat', 2, 'Sambungan selepas حَيْثُ, حِينَ dan بَيْنَمَا', () => { const [k, m, d, y, ms, w] = pick(DIIKUTI_AYAT); return { q: soalan('Pilih sambungan yang betul.', `${d} ${k} ${KOSONG}.`), a: y, w, m: ms, c: [[lbl([d], [k, m, 'nyala'], [KOSONG, 'mesti ayat']), `${A(k)} mesti diikuti ayat yang ada kata kerja.`], [lbl([d], [k], [y, 'ayat lengkap', 'jadi']), ms]] }; }),
-    G('zharaf-susun', 2, 'Susun ayat dengan zharaf', () => { const [k, m, d, n, ms] = pick(ZHARAF); return { jenis: 'susun', q: soalan(`Susun jadi ayat: <b>${ms}</b>`), kata: [...d.split(' '), k, ...n.split(' ')], terima: k === 'بَيْنَ' ? [['المَسْجِدُ', 'بَيْنَ', 'السُّوقِ', 'وَالمَدْرَسَةِ']] : [], c: [[lbl([d, 'pangkal ayat', 'nyala']), 'Mulakan dengan siapa atau apa yang diceritakan.'], [lbl([d], [k, m, 'jadi'], [n, 'majrur']), 'Zharaf mesti rapat dengan kata nama selepasnya.']] }; }),
+    G('zharaf-susun', 2, 'Susun ayat dengan zharaf', () => { const [k, m, d, n, ms] = pick(ZHARAF); return { jenis: 'susun', q: soalan(`Susun jadi ayat:<br><b>${ms}</b>`), kata: [...d.split(' '), k, ...n.split(' ')], terima: [[k, ...n.split(' '), ...d.split(' ')]], c: [[lbl([d, 'pangkal ayat', 'nyala']), 'Mulakan dengan siapa atau apa yang diceritakan.'], [lbl([d], [k, m, 'jadi'], [n, 'majrur']), 'Zharaf mesti rapat dengan kata nama selepasnya.']] }; }),
   ],
 }];

@@ -1,6 +1,6 @@
 // Bab: fi'il amr dan larangan, fi'il mudhari' manshub dan majzum.
 import { A, P, S, G, KOSONG, soalan, lbl, tukar, jadual, senarai, pick, shuffle, ambil, DIRI_BIL, NAMA_BIL, sebut, sebutMs, besarkan, kecilkan, milik, mudhari, amr, hujung, pangkal, DHAMIR, MAKSUD_DIRI, buang } from '../bina.js';
-import { SALIM, ORANG, KERJA, kerja } from '../kata.js';
+import { SALIM, ORANG, KERJA, kerja, BAIK } from '../kata.js';
 
 const W = (k, n = 1) => A(hujung(k, n));
 const ANDA = ['anta', 'antumaL', 'antum', 'anti', 'antumaP', 'antunna'];
@@ -17,8 +17,7 @@ const JADUAL_AMR = v => jadual(null, ...['anta', 'anti', 'antumaL', 'antum', 'an
 const NASHAB = [['أَنْ', 'untuk, supaya'], ['لَنْ', 'tidak akan'], ['كَيْ', 'supaya'], ['حَتَّى', 'sehingga, supaya']];
 const TUJUAN = [['المَكْتَبَةِ', 'perpustakaan', 'بَحَثَ'], ['المَلْعَبِ', 'padang', 'شَاهَدَ'], ['الجَامِعَةِ', 'universiti', 'دَرَسَ'], ['المَسْجِدِ', 'masjid', 'حَفِظَ'], ['المَدِينَةِ', 'bandar', 'شَارَكَ'], ['القَاعَةِ', 'dewan', 'اِسْتَقْبَلَ'], ['البَيْتِ', 'rumah', 'رَاجَعَ']];
 const DIA = ['l1', 'l2', 'lR', 'p1', 'p2', 'pR'], LAZIM = KERJA.filter(v => !v.r);
-// Perbuatan baik tidak dijadikan ayat nafi, supaya tiada ayat seperti "tidak menghormati ibu bapa".
-const BAIK = new Set(['ذَهَبَ', 'حَفِظَ', 'شَكَرَ', 'سَاعَدَ', 'حَافَظَ', 'سَافَرَ', 'أَكْرَمَ', 'شَجَّعَ', 'تَكَلَّمَ', 'اِجْتَهَدَ', 'اِحْتَرَمَ', 'اِسْتَمَعَ', 'اِبْتَعَدَ', 'اِسْتَقْبَلَ', 'رَاجَعَ', 'فَهِمَ', 'دَرَسَ']), NAFI = LAZIM.filter(v => !BAIK.has(v.k));
+const NAFI = LAZIM.filter(v => !BAIK.has(v.k));
 const punca = { manshub: 'manshub', majzum: 'majzum', marfu: 'marfu\'' };
 const cara5 = (d, kes) => /^(hum|antum)$|[LP]$|^anti$/.test(d) ? 'Bentuk ini berakhir dengan nun. Bila manshub atau majzum, nun itu <b>dibuang</b>.' : /unna$/.test(d) ? 'Nun ramai perempuan tidak dibuang. Bentuknya kekal.' : kes === 'manshub' ? 'Tukar dhammah di hujung kepada <b>fathah</b>.' : 'Tukar dhammah di hujung kepada <b>sukun</b>.';
 const ekor = k => /[او]$/.test(k) || /نَ$/.test(k) ? 2 : 1;

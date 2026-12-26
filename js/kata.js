@@ -104,6 +104,9 @@ export const KERJA = [
 // Bertindih akar tetapi berlainan bab tidak mengapa. Cari ikut fi'il madhi tanpa hamzah wasal.
 export const kerja = k => KERJA.find(v => v.k === k || v.k.replace(/^ا[\u064f\u0650]/, 'ا') === k);
 
+// Perbuatan baik tidak dijadikan ayat nafi, supaya tiada ayat seperti "tidak menghormati ibu bapa".
+export const BAIK = new Set(['ذَهَبَ', 'حَفِظَ', 'شَكَرَ', 'سَاعَدَ', 'حَافَظَ', 'سَافَرَ', 'أَكْرَمَ', 'شَجَّعَ', 'تَكَلَّمَ', 'اِجْتَهَدَ', 'اِحْتَرَمَ', 'اِسْتَمَعَ', 'اِبْتَعَدَ', 'اِسْتَقْبَلَ', 'رَاجَعَ', 'فَهِمَ', 'دَرَسَ']);
+
 // ---------- ism alat ----------
 // [perkataan, wazan, akar, maksud, ayat, terjemahan]
 export const ALAT = [
