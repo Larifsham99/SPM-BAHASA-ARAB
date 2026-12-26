@@ -1,0 +1,247 @@
+{
+ "nota": "17 set percubaan SPM 2026, 2361/1. Setiap kod ialah topik app, dibaca dan dikelaskan sendiri. a1: pilih dan betulkan perkataan. a2: bina ayat. a3: wazan. d: keluarkan daripada petikan. e: irab. c1, c2: tema karangan.",
+ "set": {
+  "Perlis": {
+   "a1": ["mudhari", "ganti", "amr", "kana", "fiil", "idhafah", "kana", "sifat", "mubtada", "mudhari"],
+   "a2": ["jar", "idhafah", "adad", "hal", "hal"],
+   "a3": ["pelaku", "alat", "pelaku", "wazan", "masdar"],
+   "d": ["masdar", "mudhari", "adad"],
+   "e": ["mudhari-marfu", "maful"],
+   "c1": ["internet"],
+   "c2": ["guru", "sukan", "maruah", "universiti"]
+  },
+  "Kedah": {
+   "a1": ["fiil", "fiil", "fiil", "kana", "mubtada", "sifat", "sifat", "mudhari", "mubtada", "idhafah"],
+   "a2": ["adad", "zharaf", "fiil", "jar", "idhafah"],
+   "a3": ["wazan", "pelaku", "pelaku", "alat", "alat"],
+   "d": ["badal", "jar", "pelaku"],
+   "e": ["khabar", "mudhari-manshub"],
+   "c1": ["sukarela"],
+   "c2": ["guru", "sukan", "internet", "keluarga"]
+  },
+  "Pulau Pinang": {
+   "a1": ["ganti", "fiil", "sifat", "idhafah", "fiil", "hal", "mubtada", "jar", "kana", "amr"],
+   "a2": ["mubtada", "kana", "kana", "idhafah", "idhafah"],
+   "a3": ["wazan", "alat", "masdar", "pelaku", "pelaku"],
+   "d": ["fiil", "zharaf", "wazan"],
+   "e": ["mudhari-manshub", "ism-kana"],
+   "c1": ["internet"],
+   "c2": ["sihat", "guru", "akhlak", "sukan"]
+  },
+  "Perak": {
+   "a1": ["ganti", "mudhari", "ganti", "jar", "zharaf", "sifat", "masdar", "fiil", "ganti", "sifat"],
+   "a2": ["idhafah", "sifat", "jar", "adad", "badal"],
+   "a3": ["wazan", "pelaku", "pelaku", "masdar", "alat"],
+   "d": ["kana", "masdar", "mudhari"],
+   "e": ["badal", "mudhari-marfu"],
+   "c1": ["internet"],
+   "c2": ["universiti", "akhlak", "guru", "sukan"]
+  },
+  "Selangor": {
+   "a1": ["mubtada", "mudhari", "ganti", "amr", "sifat", "mubtada", "fiil", "idhafah", "hal", "mubtada"],
+   "a2": ["kana", "mudhari", "jar", "sifat", "zharaf"],
+   "a3": ["pelaku", "wazan", "alat", "pelaku", "masdar"],
+   "d": ["masdar", "adad", "idhafah"],
+   "e": ["khabar", "mudhari-manshub"],
+   "c1": ["sihat"],
+   "c2": ["universiti", "akhlak", "internet", "guru"]
+  },
+  "WP Kuala Lumpur": {
+   "a1": ["mubtada", "amr", "mudhari", "fiil", "kana", "hal", "amr", "kana", "jar", "idhafah"],
+   "a2": ["mubtada", "zharaf", "adad", "mudhari", "idhafah"],
+   "a3": ["wazan", "alat", "pelaku", "pelaku", "masdar"],
+   "d": ["fiil", "mudhari", "pelaku"],
+   "e": ["badal", "fail"],
+   "c1": ["sihat"],
+   "c2": ["internet", "sukarela", "universiti", "maruah"]
+  },
+  "Negeri Sembilan": {
+   "a1": ["fiil", "mubtada", "fiil", "idhafah", "amr", "hal", "ganti", "sifat", "jar", "adad"],
+   "a2": ["idhafah", "sifat", "jar", "adad", "zharaf"],
+   "a3": ["alat", "wazan", "pelaku", "pelaku", "masdar"],
+   "d": ["mubtada", "wazan", "kana"],
+   "e": ["majrur", "maful"],
+   "c1": ["internet"],
+   "c2": ["sukarela", "guru", "sihat", "maruah"]
+  },
+  "Melaka": {
+   "a1": ["sifat", "ganti", "jar", "ganti", "idhafah", "pasif", "amr", "mudhari", "amr", "sifat"],
+   "a2": ["kana", "zharaf", "mudhari", "jar", "idhafah"],
+   "a3": ["wazan", "masdar", "pelaku", "wazan", "wazan"],
+   "d": ["pelaku", "badal", "wazan"],
+   "e": ["mudhaf-ilaih", "mudhari-marfu"],
+   "c1": ["sihat"],
+   "c2": ["universiti", "akhlak", "sukan", "internet"]
+  },
+  "Pahang": {
+   "a1": ["fiil", "kana", "hal", "mubtada", "fiil", "sifat", "amr", "sifat", "fiil", "sifat"],
+   "a2": ["pasif", "kana", "zharaf", "kana", "mudhari"],
+   "a3": ["wazan", "pelaku", "pelaku", "masdar", "alat"],
+   "d": ["masdar", "sifat", "badal"],
+   "e": ["mudhari-manshub", "fail"],
+   "c1": ["universiti"],
+   "c2": ["maruah", "keluarga", "sihat", "sukan"]
+  },
+  "Terengganu": {
+   "a1": ["mubtada", "mubtada", "hal", "fiil", "mubtada", "idhafah", "kana", "amr", "sifat", "amr"],
+   "a2": ["idhafah", "badal", "hal", "jar", "idhafah"],
+   "a3": ["wazan", "wazan", "pelaku", "masdar", "alat"],
+   "d": ["badal", "pelaku", "zharaf"],
+   "e": ["ism-kana", "mudhari-marfu"],
+   "c1": ["sihat"],
+   "c2": ["sukan", "sukarela", "guru", "akhlak"]
+  },
+  "Kelantan YIK": {
+   "a1": ["sifat", "mubtada", "adad", "fiil", "mubtada"],
+   "a2": ["badal", "zharaf", "kana", "sifat", "idhafah"],
+   "a3": ["wazan", "wazan", "masdar", "pelaku", "masdar"],
+   "d": ["jar", "sifat", "jar"],
+   "e": ["maful", "mudhari-manshub"],
+   "c1": ["sekolah"],
+   "c2": ["internet", "guru", "universiti", "sukarela"]
+  },
+  "Kelantan JPN": {
+   "a1": ["fiil", "fiil", "sifat", "mubtada", "mudhari", "mudhari", "mudhari", "ganti", "fiil", "ganti"],
+   "a2": ["idhafah", "sifat", "hal", "mudhari", "badal"],
+   "a3": ["masdar", "alat", "pelaku", "pelaku", "wazan"],
+   "d": ["wazan", "badal", "fiil"],
+   "e": ["mudhari-marfu", "nat"],
+   "c1": ["internet"],
+   "c2": ["universiti", "remaja", "sukarela", "remaja"]
+  },
+  "SMKA": {
+   "a1": ["fiil", "sifat", "mubtada", "kana", "ganti", "sifat", "sifat", "mubtada", "amr", "kana"],
+   "a2": ["idhafah", "zharaf", "jar", "sifat", "sifat"],
+   "a3": ["wazan", "wazan", "pelaku", "wazan", "alat"],
+   "d": ["pelaku", "wazan", "masdar"],
+   "e": ["mudhaf-ilaih", "mudhari-marfu"],
+   "c1": ["sihat"],
+   "c2": ["maruah", "keluarga", "sukan", "internet"]
+  },
+  "Sabah": {
+   "a1": ["mubtada", "fiil", "mubtada", "ganti", "mudhari", "sifat", "idhafah", "jar", "kana", "hal"],
+   "a2": ["kana", "hal", "zharaf", "jar", "adad"],
+   "a3": ["wazan", "pelaku", "pelaku", "alat", "masdar"],
+   "d": ["sifat", "badal", "masdar"],
+   "e": ["mubtada", "mudhari-marfu"],
+   "c1": ["sihat"],
+   "c2": ["internet", "keluarga", "universiti", "akhlak"]
+  },
+  "Johor": {
+   "a1": ["fiil", "ganti", "mubtada", "fiil", "mudhari", "idhafah", "adad", "mubtada", "jar", "kana"],
+   "a2": ["jar", "sifat", "idhafah", "zharaf", "adad"],
+   "a3": ["wazan", "pelaku", "alat", "pelaku", "pelaku"],
+   "d": ["kana", "mudhari", "pelaku"],
+   "e": ["nat", "naib-fail"],
+   "c1": ["sihat"],
+   "c2": ["sukan", "remaja", "akhlak", "universiti"]
+  },
+  "Sarawak 1": {
+   "a1": ["fiil", "ganti", "kana", "mudhari", "hal", "idhafah", "fiil", "mubtada", "ganti", "mudhari"],
+   "a2": ["ayat", "ayat", "sifat", "jar", "idhafah"],
+   "a3": ["wazan", "pelaku", "alat", "masdar", "pelaku"],
+   "d": ["zharaf", "jar", "pelaku"],
+   "e": ["mudhari-manshub", "ism-kana"],
+   "c1": ["sekolah"],
+   "c2": ["sukan", "maruah", "guru", "sukarela"]
+  },
+  "Sarawak 2": {
+   "a1": ["fiil", "pasif", "kana", "ganti", "mubtada", "mubtada", "amr"],
+   "a2": ["zharaf", "fiil", "kana", "hal", "mudhari"],
+   "a3": ["pelaku", "pelaku", "alat", "masdar", "masdar"],
+   "d": ["jar", "fiil", "masdar"],
+   "e": ["majrur", "khabar-kana"],
+   "c1": ["keluarga"],
+   "c2": ["sukarela", "internet", "universiti", "sukan"]
+  }
+ },
+ "jumlah": {
+  "a1": {
+   "fiil": 26,
+   "mubtada": 25,
+   "sifat": 20,
+   "ganti": 17,
+   "mudhari": 14,
+   "kana": 14,
+   "amr": 13,
+   "idhafah": 11,
+   "hal": 8,
+   "jar": 7,
+   "adad": 3,
+   "pasif": 2,
+   "zharaf": 1,
+   "masdar": 1
+  },
+  "a2": {
+   "idhafah": 15,
+   "jar": 11,
+   "zharaf": 11,
+   "kana": 9,
+   "sifat": 9,
+   "adad": 7,
+   "hal": 6,
+   "mudhari": 6,
+   "badal": 4,
+   "fiil": 2,
+   "mubtada": 2,
+   "ayat": 2,
+   "pasif": 1
+  },
+  "a3": {
+   "pelaku": 31,
+   "wazan": 22,
+   "alat": 16,
+   "masdar": 16
+  },
+  "d": {
+   "masdar": 7,
+   "pelaku": 7,
+   "badal": 6,
+   "jar": 5,
+   "wazan": 5,
+   "mudhari": 4,
+   "fiil": 4,
+   "zharaf": 3,
+   "kana": 3,
+   "sifat": 3,
+   "adad": 2,
+   "idhafah": 1,
+   "mubtada": 1
+  },
+  "e": {
+   "mudhari-marfu": 7,
+   "mudhari-manshub": 6,
+   "maful": 3,
+   "ism-kana": 3,
+   "khabar": 2,
+   "badal": 2,
+   "fail": 2,
+   "majrur": 2,
+   "mudhaf-ilaih": 2,
+   "nat": 2,
+   "mubtada": 1,
+   "naib-fail": 1,
+   "khabar-kana": 1
+  },
+  "c1": {
+   "sihat": 7,
+   "internet": 5,
+   "sekolah": 2,
+   "sukarela": 1,
+   "universiti": 1,
+   "keluarga": 1
+  },
+  "c2": {
+   "sukan": 11,
+   "universiti": 10,
+   "guru": 9,
+   "internet": 8,
+   "akhlak": 7,
+   "sukarela": 7,
+   "maruah": 6,
+   "keluarga": 4,
+   "sihat": 3,
+   "remaja": 3
+  }
+ }
+}
