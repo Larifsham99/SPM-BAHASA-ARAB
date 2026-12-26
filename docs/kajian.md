@@ -47,15 +47,24 @@ Ujian lisan (2361/2) tidak dimasukkan dalam versi ini.
 
 ## Apa yang memotong markah (ikut skema SBP 2026)
 
-- Hamzah tertinggal: ان dan الا tidak diterima. Shaddah tertinggal pada إن masih diterima.
-- Ism inna yang tiada ال atau tidak khusus.
-- Ayat terlalu pendek sehingga maksudnya tidak jelas, atau ayat terkenal yang disalin.
-- Contoh wazan tidak sama dengan bentuk yang dipakai dalam ayat.
-- Jawapan kefahaman tanpa frasa pembuka daripada soalan, atau idea tertinggal dan berlebihan.
-- I'rab: 1 markah untuk kedudukan, 1 markah untuk tanda.
-- Baris: 1 markah untuk huruf akhir, 1 markah untuk huruf lain.
-- Karangan 40 patah perkataan: 8 markah isi (setiap cabang mesti dihurai), 2 markah bahasa. Kurang patah perkataan ada had markah.
-- Karangan 120 patah perkataan: kosa kata dan ejaan 10, tatabahasa 7, gaya 5, susunan 3. Laporan perlu tajuk dan nama penulis. Surat perlu nama, alamat, tarikh dan tandatangan.
+**Bahagian Satu**
+
+- (ب) Bina ayat, 2 markah setiap satu. Tolak 1 untuk kesilapan tatabahasa atau ejaan. Hamzah tertinggal (ان، الا) dapat 0. Shaddah tertinggal pada إن masih diterima. Ism inna yang tiada ال dapat 0. Ayat terkenal yang disalin dapat 0. Ayat terlalu pendek dapat 1.
+- (ج) Wazan, 1 markah untuk contoh dan 1 markah untuk ayat. Contoh wazan bershaddah mesti ditulis dengan shaddahnya. Bentuk dalam ayat mesti sama dengan contoh.
+
+**Bahagian Dua**
+
+- (أ) Kefahaman, 2 markah setiap satu. Tolak 1 jika ada dua daripada: silap tatabahasa, silap ejaan, tiada frasa pembuka. Tolak 1 jika idea tertinggal, idea berlebihan, atau jawapan disalin bulat-bulat.
+- (ب) hingga (د) 1 markah setiap satu. Perkataan yang dikeluarkan daripada petikan mesti tepat: hamzah tertinggal atau huruf tambahan (contoh فما) dapat 0.
+- (هـ) I'rab: 1 markah untuk kedudukan, 1 markah untuk kes atau tanda.
+- (و) Baris: 1 markah untuk huruf akhir, 1 markah untuk huruf sebelumnya.
+- (ز) Idea utama: 2 markah jika lengkap, 1 jika bercampur dengan huraian, 0 jika tidak lengkap.
+
+**Bahagian Tiga**
+
+- (أ) Sekurang-kurangnya 40 patah perkataan: 8 markah isi (empat idea, setiap satu dihurai sekurang-kurangnya tiga perkataan), 2 markah bahasa.
+- (ب) Sekurang-kurangnya 120 patah perkataan: kosa kata dan ejaan 10, tatabahasa 7, gaya 5, susunan 3. Karangan pendek ada had bagi markah kosa kata: 40 hingga 49 patah paling banyak 7, 30 hingga 39 paling banyak 6, 20 hingga 29 paling banyak 5, 10 hingga 19 paling banyak 4.
+- Laporan perlu tajuk serta sekurang-kurangnya dua daripada tarikh, tandatangan dan nama penulis. Surat perlu sekurang-kurangnya empat daripada nama pengirim, alamat, penerima, tarikh dan tandatangan.
 
 ## Semakan bahasa Arab
 
