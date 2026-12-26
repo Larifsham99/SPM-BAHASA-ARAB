@@ -123,7 +123,7 @@ const mad = k => warna(k, (i, z) => !z.b && i > 1 ? 'nyala' : ''); // huruf yang
 const isiSebab = t => t.replace(/[\u0621-\u0652]+(?: [\u0621-\u0652]+)*/g, x => A(x));
 
 export default [{
-  id: 'ayat', n: 'Bina ayat lengkap', ar: 'تَكْوِينُ الجُمَلِ المُفِيدَةِ', aras: 2, kira: { a2: 2 },
+  id: 'ayat', n: 'Bina ayat lengkap', ar: 'تَكْوِينُ الجُمَلِ المُفِيدَةِ', aras: 2, kira: { a2: 2 }, tetap: '5 ayat ikut arahan, 10 markah, dan 5 ayat dengan contoh wazan, 10 markah',
   apa: 'Cara dapat 2 markah penuh bagi setiap ayat',
   kunci: ['Ayat mesti lengkap, dan mesti mengandungi frasa yang diminta.', 'Tulis ayat pendek yang anda pasti betul, sekurang-kurangnya empat perkataan.', 'Semak hamzah, baris hujung, jantina dan huruf jar sebelum ke soalan seterusnya.'],
   jerat: `Hamzah yang tertinggal boleh menjadikan ayat 0 markah. Tulis ${A('إِنَّ')}, bukan ${A('ان')}.`,

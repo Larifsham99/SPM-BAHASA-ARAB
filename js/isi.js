@@ -16,6 +16,8 @@ export { PRA };
 export const TOPIK = [...fiil, ...nama, ...jar, ...kerja, ...kana, ...adad, ...baca, ...wazan, ...ayat, ...karang].sort((a, b) => a.aras - b.aras);
 export const T = Object.fromEntries([...PRA, ...TOPIK].map(t => [t.id, t]));
 export const SOALAN = [...PRA, ...TOPIK].flatMap(t => t.soalan.map(g => ({ ...g, t: t.id })));
+// Soalan yang jawapannya ditulis sendiri. Ia ada langkahnya sendiri dalam setiap topik, dan tidak keluar dalam latihan biasa.
+export const bertulis = g => g.id.endsWith('-tulis');
 export const GEN = Object.fromEntries(SOALAN.map(g => [g.id, g]));
 
 // Bina satu soalan daripada penjana. Jenis: pilih, susun, baris, taip, sendiri (pelajar menulis dan menanda sendiri).
