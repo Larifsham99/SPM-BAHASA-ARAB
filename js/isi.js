@@ -18,6 +18,8 @@ export const T = Object.fromEntries([...PRA, ...TOPIK].map(t => [t.id, t]));
 export const SOALAN = [...PRA, ...TOPIK].flatMap(t => t.soalan.map(g => ({ ...g, t: t.id })));
 // Soalan yang jawapannya ditulis sendiri. Ia ada langkahnya sendiri dalam setiap topik, dan tidak keluar dalam latihan biasa.
 export const bertulis = g => g.id.endsWith('-tulis');
+// Langkah selepas satu pelajaran Asas: pelajaran Asas yang berikutnya, atau topik pertama. Topik biasa tiada (null).
+export const selepasAsas = id => { const i = PRA.findIndex(t => t.id === id), n = PRA[i + 1]; return i < 0 ? null : n ? { h: '#belajar-' + n.id, b: 'Pelajaran seterusnya', d: `Seterusnya: ${n.n}. ${n.apa}.` } : { h: '#topik-' + TOPIK[0].id, b: `Buka ${TOPIK[0].n}`, d: 'Semua asas sudah siap. Sekarang masuk topik pertama.' }; };
 export const GEN = Object.fromEntries(SOALAN.map(g => [g.id, g]));
 
 // Bina satu soalan daripada penjana. Jenis: pilih, susun, baris, taip, sendiri (pelajar menulis dan menanda sendiri).

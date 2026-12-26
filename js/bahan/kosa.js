@@ -487,7 +487,7 @@ export const SINONIM = D(`
 الأُسْرَةُ|keluarga|العَائِلَةُ|keluarga|سَافَرَتِ الأُسْرَةُ إِلَى القَرْيَةِ|Keluarga itu pergi ke kampung.
 اللَّوَازِمَ|barang keperluan|الأَدَوَاتِ|peralatan|اِشْتَرَى أَحْمَدُ اللَّوَازِمَ المَدْرَسِيَّةَ|Ahmad membeli barang keperluan sekolah.
 السُّرُورُ|kegembiraan|الفَرَحُ|kegembiraan|ظَهَرَ السُّرُورُ عَلَى وَجْهِ الأَبِ|Kegembiraan jelas pada wajah ayah itu.
-المَأْكُولَاتِ|makanan|الأَطْعِمَةِ|makanan|أُحِبُّ المَأْكُولَاتِ الصِّحِّيَّةَ|Saya suka makanan yang sihat.
+المَأْكُولَاتِ|makanan|الأَطْعِمَةَ|makanan|أُحِبُّ المَأْكُولَاتِ الصِّحِّيَّةَ|Saya suka makanan yang sihat.
 البَدَنَ|badan|الجِسْمَ|badan|الرِّيَاضَةُ تُقَوِّي البَدَنَ|Sukan menguatkan badan.
 وَسِيلَةٌ|cara|طَرِيقَةٌ|cara|القِرَاءَةُ وَسِيلَةٌ لِلتَّعَلُّمِ|Membaca ialah satu cara untuk belajar.
 اسْتِخْدَامَ|penggunaan|اِسْتِعْمَالَ|penggunaan|تَعَلَّمْتُ اسْتِخْدَامَ الحَاسُوبِ|Saya belajar menggunakan komputer.

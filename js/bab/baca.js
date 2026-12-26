@@ -1,5 +1,5 @@
 // Bab: kosa kata dan sinonim, kefahaman petikan, idea utama (Kertas 1 Bahagian Dua).
-import { A, P, S, G, KOSONG, soalan, lbl, jadual, senarai, petik, pick, shuffle, ambil, belah, hujung, besarkan } from '../bina.js';
+import { A, P, S, G, KOSONG, soalan, lbl, jadual, senarai, petik, pick, shuffle, ambil, belah, hujung, besarkan, tanpaIrab, al, madhi, tunggal, ramaiP, milik } from '../bina.js';
 import { TEMA, SINONIM, ANTONIM } from '../bahan/kosa.js';
 import { PETIKAN, IDEA } from '../bahan/petikan.js';
 
@@ -25,17 +25,38 @@ const tablo = (...B) => jadual(null, ...B);
 
 // ---------- sinonim dan antonim ----------
 const FIIL = new Set(['تَنَاوَلَ', 'يُسَاعِدُ', 'عَلَّمَ', 'يَحْتَرِسُ', 'تَعِيشُ', 'رَجَعَ', 'جَلَسَ', 'حَضَرَ', 'أَرْسَلَ', 'شَاهَدْتُ', 'يَسْتَطِيعُ', 'يَدْخُلُ', 'اِفْتَتَحَ', 'نَزَلَ', 'بَدَأَ', 'يَجْتَمِعُ', 'فَتَحَ', 'ضَحِكَ', 'يَتَأَخَّرُ', 'يُسْرِعُ']);
-const DEKAT_S = [['جَيِّدٌ', 'مُتَفَوِّقٌ', 'سَعِيدٌ'], ['اللَّوَازِمَ', 'البَضَائِعَ', 'المَأْكُولَاتِ'], ['طَرِيقِ', 'وَسِيلَةٌ'], ['مُتَنَوِّعَةٌ', 'كَثِيرَةٌ', 'عَظِيمَةٌ'], ['الأَطْفَالُ', 'الطُّلَّابُ', 'الأُسْرَةُ'], ['السُّرُورُ', 'سَعِيدٌ', 'النَّجَاحِ'], ['مَنَافِعُ', 'المُفِيدَةَ', 'ضَرُورِيٌّ'], ['رَجَعَ', 'حَضَرَ'], ['الجَوَائِزَ', 'البَضَائِعَ', 'النَّجَاحِ']];
-const DEKAT_A = [['السُّرُورَ', 'سَعِيدٌ', 'ضَحِكَ'], ['بَدَأَ', 'اِفْتَتَحَ', 'الِافْتِتَاحِ', 'نِهَايَةِ', 'فَتَحَ'], ['يَتَأَخَّرُ', 'مُبَكِّرًا', 'يُسْرِعُ'], ['مُفِيدَةٌ', 'الخَيْرَ', 'السَّلْبِيَّةِ'], ['كَبِيرَةٌ', 'وَاسِعٌ', 'قَصِيرَةً', 'كَثِيرٌ', 'تَقْلِيلُ'], ['الصَّبَاحِ', 'النَّهَارِ'], ['قَبْلَ', 'أَمَامَ', 'مُبَكِّرًا', 'المَاضِي'], ['نَزَلَ', 'فَوْقَ'], ['جَدِيدٌ', 'المَاضِي', 'الشَّبَابُ'], ['أَجْمَلُ', 'نَظِيفَةٌ'], ['حَيَاةَ', 'الصِّحَّةِ'], ['يَجْتَمِعُ', 'حَاضِرٌ'], ['النَّجَاحُ', 'الكَسَلُ', 'الصِّدْقُ'], ['القَوِيَّ', 'شُجَاعٌ', 'الصِّحَّةِ'], ['سَهْلَةٌ', 'يَسْتَطِيعُ']];
+const DEKAT_S = [['جَيِّدٌ', 'مُتَفَوِّقٌ', 'سَعِيدٌ'], ['اللَّوَازِمَ', 'البَضَائِعَ', 'المَأْكُولَاتِ'], ['طَرِيقِ', 'وَسِيلَةٌ'], ['مُتَنَوِّعَةٌ', 'كَثِيرَةٌ', 'عَظِيمَةٌ'], ['الأَطْفَالُ', 'الطُّلَّابُ', 'الأُسْرَةُ'], ['السُّرُورُ', 'سَعِيدٌ', 'النَّجَاحِ'], ['مَنَافِعُ', 'المُفِيدَةَ', 'ضَرُورِيٌّ'], ['رَجَعَ', 'حَضَرَ'], ['الجَوَائِزَ', 'البَضَائِعَ', 'النَّجَاحِ'], ['المُفِيدَةَ', 'جَيِّدٌ'], ['عَظِيمَةٌ', 'ضَرُورِيٌّ', 'مُتَفَوِّقٌ'], ['عَصْرِنَا', 'سَنَةٍ', 'العُطْلَةِ']];
+const DEKAT_A = [['السُّرُورَ', 'سَعِيدٌ', 'ضَحِكَ'], ['بَدَأَ', 'اِفْتَتَحَ', 'الِافْتِتَاحِ', 'نِهَايَةِ', 'فَتَحَ'], ['يَتَأَخَّرُ', 'مُبَكِّرًا', 'يُسْرِعُ'], ['مُفِيدَةٌ', 'الخَيْرَ', 'السَّلْبِيَّةِ'], ['كَبِيرَةٌ', 'وَاسِعٌ', 'قَصِيرَةً', 'كَثِيرٌ', 'تَقْلِيلُ'], ['الصَّبَاحِ', 'النَّهَارِ'], ['قَبْلَ', 'أَمَامَ', 'مُبَكِّرًا', 'المَاضِي'], ['نَزَلَ', 'فَوْقَ'], ['جَدِيدٌ', 'المَاضِي', 'الشَّبَابُ'], ['أَجْمَلُ', 'نَظِيفَةٌ'], ['حَيَاةَ', 'الصِّحَّةِ'], ['يَجْتَمِعُ', 'حَاضِرٌ'], ['النَّجَاحُ', 'الكَسَلُ', 'الصِّدْقُ'], ['القَوِيَّ', 'شُجَاعٌ', 'الصِّحَّةِ'], ['سَهْلَةٌ', 'يَسْتَطِيعُ'], ['الصِّدْقُ', 'الخَيْرَ']];
 // Perangkap: lawan bagi soalan sinonim, dan sinonim bagi soalan antonim
-const LAWAN = { 'عَظِيمَةٌ': 'صَغِيرَةٌ', 'كَثِيرَةٌ': 'قَلِيلَةٌ', 'غَنِيٌّ': 'فَقِيرٌ', 'النَّجَاحِ': 'الفَشَلِ', 'المُفِيدَةَ': 'الضَّارَّةَ', 'السُّرُورُ': 'الحُزْنُ', 'جَلَسَ': 'وَقَفَ', 'رَجَعَ': 'ذَهَبَ', 'جَيِّدٌ': 'سَيِّئٌ', 'حَضَرَ': 'غَابَ', 'سَعِيدٌ': 'حَزِينٌ', 'مَنَافِعُ': 'أَضْرَارُ' };
+const LAWAN = { 'عَظِيمَةٌ': 'صَغِيرَةٌ', 'كَثِيرَةٌ': 'قَلِيلَةٌ', 'غَنِيٌّ': 'فَقِيرٌ', 'النَّجَاحِ': 'الفَشَلِ', 'المُفِيدَةَ': 'الضَّارَّةَ', 'السُّرُورُ': 'الحُزْنُ', 'جَلَسَ': 'وَقَفَ', 'رَجَعَ': 'ذَهَبَ', 'جَيِّدٌ': 'سَيِّئٌ', 'حَضَرَ': 'غَابَ', 'سَعِيدٌ': 'حَزِينٌ', 'مَنَافِعُ': 'أَضْرَارٌ' };
 const SAMA = { 'سَعِيدٌ': 'مَسْرُورٌ', 'كَبِيرَةٌ': 'عَظِيمَةٌ', 'مُفِيدَةٌ': 'نَافِعَةٌ', 'السُّرُورَ': 'الفَرَحَ', 'النَّجَاحُ': 'الفَوْزُ', 'كَرِيمٌ': 'سَخِيٌّ', 'كَثِيرٌ': 'وَفِيرٌ', 'مُبَكِّرًا': 'بَاكِرًا' };
 const garis = z => z.ay.split(' ').map(k => k.replace(z.k, `<u>${z.k}</u>`)).join(' ');
-function pasangan(lawan) {
-  const L = lawan ? ANTONIM : SINONIM, D = lawan ? DEKAT_A : DEKAT_S, z = pick(L), perangkap = (lawan ? SAMA : LAWAN)[z.k];
-  const lain = shuffle(L.filter(x => x !== z && FIIL.has(x.k) === FIIL.has(z.k) && !serupa(x.m, z.m) && !serupa(x.mj, z.mj) && !D.some(d => d.includes(x.k) && d.includes(z.k))));
-  const pilih = []; for (const x of lain) if (!pilih.some(y => serupa(x.mj, y.mj))) { pilih.push(x); if (pilih.length === (perangkap ? 2 : 3)) break; }
-  return { z, perangkap, lain: pilih, w: [...(perangkap ? [perangkap] : []), ...pilih.map(x => x.j)] };
+// Semua pilihan dibentuk sama rupa dengan jawapan betul: ال, baris akhir, jantina, dan masa fi'il.
+// Kalau tidak, jawapannya boleh diteka daripada rupa sahaja, tanpa mengetahui maksud.
+const SIFAT_J = new Set(['حَسَنٌ', 'كَبِيرَةٌ', 'مُخْتَلِفَةٌ', 'عَدِيدَةٌ', 'مَسْرُورٌ', 'النَّافِعَةَ', 'مُهِمٌّ', 'ثَرِيٌّ', 'مُمْتَازٌ', 'حَزِينٌ', 'ضَارَّةٌ', 'صَعْبَةٌ', 'صَغِيرَةٌ', 'الضَّعِيفَ', 'الإِيجَابِيَّةِ', 'طَوِيلَةً', 'قَلِيلٌ', 'غَالٍ', 'مُتَأَخِّرًا', 'بَعِيدٌ', 'قَدِيمٌ', 'وَسِخَةٌ', 'حَارٌّ', 'ضَيِّقٌ', 'بَخِيلٌ', 'جَبَانٌ', 'غَائِبٌ', 'القَادِمِ']);
+const KHAS = { 'أَجْمَلُ': [['أَصْغَرُ', 'lebih kecil'], ['أَبْعَدُ', 'lebih jauh'], ['أَقْدَمُ', 'lebih lama']], 'قَبْلَ': [['فَوْقَ', 'di atas'], ['بَيْنَ', 'di antara'], ['مَعَ', 'bersama']], 'فَوْقَ': [['أَمَامَ', 'di hadapan'], ['بَيْنَ', 'di antara'], ['بَعْدَ', 'selepas']], 'أَمَامَ': [['فَوْقَ', 'di atas'], ['بَيْنَ', 'di antara'], ['تَحْتَ', 'di bawah']] };
+const DIPTOT = new Set(['تَلَامِيذ', 'فَوَائِد', 'أَغْنِيَاء']), DASAR = { 'زَمَنِنَا': 'زَمَن', 'غَالٍ': 'غَالِي', 'الهَدَايَا': 'هَدَايَا' }, KES = { '\u064f': 'r', '\u064c': 'r', '\u064e': 'n', '\u064b': 'n', '\u0650': 'j', '\u064d': 'j' };
+const dasar = k => { if (DASAR[k]) return DASAR[k]; const s = tanpaIrab(k).replace(/^ال\u0650ا/, 'ا\u0650'); return s.startsWith('ال') ? s.slice(2).replace(/^(.)\u0651/, '$1') : s; };
+const golongan = z => FIIL.has(z.k) ? (/^[يت][\u064e\u064f].*\u064f$/.test(z.j) ? 'mudhari' : 'madhi') : SIFAT_J.has(z.j) ? 'sifat' : 'nama';
+function sebentuk(x, z) {
+  const K = golongan(z), s = dasar(x.j), p = z.j.includes('ة');
+  if (K === 'mudhari') return z.j[0] + x.j.slice(1);
+  if (K === 'madhi') { const saya = k => k.endsWith('ت\u064f'); return saya(z.j) === saya(x.j) ? x.j : saya(x.j) || /^.\u064eا/.test(x.j) ? null : madhi({ k: x.j }, 'ana'); }
+  if (z.j.endsWith('نَا')) return s === 'هَدَايَا' ? null : milik(s, 'nahnu', 'j');
+  // Kes dibaca daripada perkataan yang hujungnya jelas (bukan jamak ـات, dan bukan yang berakhir dengan alif atau ya)
+  const kes = KES[[z.k, z.j].find(k => /\u064bا$/.test(k) || !/(ات\u0650|[اي])$/.test(k)).replace(/ا$/, '').at(-1)];
+  const rupa = z.j.startsWith('ال') ? 'al' : /[\u064b-\u064d]/.test(z.j) || DIPTOT.has(dasar(z.j)) ? 'nun' : 'idh';
+  if (K === 'sifat') { const l = s.replace(/\u064eة$/, ''); if (p && l === 'جَبَان') return null; return l === 'غَالِي' && !p && kes !== 'n' ? (rupa === 'al' ? al(l) : 'غَالٍ') : tunggal(p ? l + '\u064eة' : l, kes, rupa); }
+  if (s === 'هَدَايَا') return rupa === 'al' ? al(s) : null;
+  return s.endsWith('َات') ? ramaiP(s, kes, rupa) : tunggal(s, kes, rupa, DIPTOT.has(s));
+}
+export function pasangan(lawan, z = pick(lawan ? ANTONIM : SINONIM)) {
+  if (KHAS[z.k]) return { z, lain: KHAS[z.k].map(([j, mj]) => ({ j, mj })), w: KHAS[z.k].map(x => x[0]) };
+  const L = lawan ? ANTONIM : SINONIM, D = lawan ? DEKAT_A : DEKAT_S, perangkap = (lawan ? SAMA : LAWAN)[z.k], n = perangkap ? 2 : 3, lain = [];
+  const boleh = x => x !== z && !KHAS[x.k] && golongan(x) === golongan(z) && !serupa(x.m, z.m) && !serupa(x.mj, z.mj) && !serupa(x.mj, z.m) && !D.some(d => d.includes(x.k) && d.includes(z.k));
+  const tambah = P => { for (const x of shuffle(P.filter(boleh))) { const j = lain.length < n && !lain.some(y => serupa(x.mj, y.mj)) && sebentuk(x, z); if (j && j !== perangkap) lain.push({ j, mj: x.mj.replace(/ kita$/, '') + (z.j.endsWith('نَا') ? ' kita' : '') }); } };
+  tambah(L); if (FIIL.has(z.k)) tambah(lawan ? SINONIM : ANTONIM); // fi'il tidak banyak, jadi ambil juga daripada senarai yang satu lagi
+  return { z, perangkap, lain, w: [...(perangkap ? [perangkap] : []), ...lain.map(x => x.j)] };
 }
 const hurufPertama = s => belah(s.replace(/^ال(?=..)/, ''))[0].h;
 

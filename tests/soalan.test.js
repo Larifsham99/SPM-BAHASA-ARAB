@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PRA, TOPIK, T, SOALAN, GEN, buat, nilai } from '../js/isi.js';
+import { PRA, TOPIK, T, SOALAN, GEN, buat, nilai, selepasAsas, bertulis } from '../js/isi.js';
+import { pasangan } from '../js/bab/baca.js';
+import { SINONIM, ANTONIM } from '../js/bahan/kosa.js';
 import { seed } from '../js/kit.js';
 import { buang, ringkas, belah } from '../js/arab.js';
 import { semakAyat, semakEjaan } from '../js/ejaan.js';
@@ -25,6 +27,25 @@ test('setiap topik lengkap', () => {
     if (t.aras) assert.ok(t.corak.length >= 1 && (t.tetap || t.kira), `${t.id} corak`);
   });
   assert.equal(new Set(SOALAN.map(g => g.id)).size, SOALAN.length);
+});
+test('selepas satu pelajaran Asas ada langkah seterusnya, dan setiap pelajaran Asas ada latihannya', () => {
+  for (const [i, t] of PRA.entries()) {
+    assert.equal(selepasAsas(t.id).h, PRA[i + 1] ? '#belajar-' + PRA[i + 1].id : '#topik-' + TOPIK[0].id); assert.ok(selepasAsas(t.id).b && selepasAsas(t.id).d, t.id);
+    assert.ok(t.soalan.filter(g => !bertulis(g)).length >= 2, `${t.id}: soalan yang sama akan berturut-turut`);
+  }
+  for (const id of [...TOPIK.map(t => t.id), 'tiada', undefined]) assert.equal(selepasAsas(id), null);
+});
+// Kalau hanya jawapan betul yang ada ال atau hanya ia yang bertanwin, pelajar boleh meneka tanpa mengetahui maksud.
+test('sinonim dan antonim: semua pilihan sama rupa dengan jawapan betul', () => {
+  const KES = { '\u064f': 'r', '\u064c': 'r', '\u064e': 'n', '\u064b': 'n', '\u0650': 'j', '\u064d': 'j' }, kes = k => KES[k.replace(/(?<=\u064b)ا$/, '').at(-1)];
+  const bebas = k => /ات[\u0650\u064d]$|[ايى]$|^غَالٍ$/.test(k) || /^(تَلَامِيذ|فَوَائِد)\u064e$/.test(k), mudhari = k => /^[يت][\u064e\u064f].*\u064f$/.test(k) && !/^ت.*ي.\u064f$/.test(k) && k[0];
+  semua([...SINONIM.map(z => [false, z]), ...ANTONIM.map(z => [true, z])], ([lawan, z]) => {
+    for (let i = 1; i <= 40; i++) {
+      seed(i * 31); const O = [z.j, ...pasangan(lawan, z).w], d = `${z.k}: ${O.join(' / ')}`; assert.equal(new Set(O.map(ringkas)).size, 4, d);
+      assert.equal(new Set(O.map(k => /^ال/.test(k))).size, 1, 'ال ' + d); if (mudhari(z.j)) assert.equal(new Set(O.map(mudhari)).size, 1, 'masa ' + d); if (z.k === 'شَاهَدْتُ') assert.ok(O.every(k => /ت\u064f$/.test(k)), 'pembuat ' + d);
+      assert.ok(new Set(O.filter(k => !bebas(k)).map(kes)).size <= 1, 'kes ' + d); for (const k of O) assert.ok(![z.k, ...z.lain].includes(k) || k === z.j, 'jawapan kedua ' + d);
+    }
+  });
 });
 test('kekerapan topik sama dengan klasifikasi kertas percubaan', () => {
   const { jumlah } = JSON.parse(readFileSync(new URL('../docs/klasifikasi.json', import.meta.url), 'utf8'));

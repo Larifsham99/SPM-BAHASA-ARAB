@@ -1,6 +1,6 @@
 import { seed, rnd } from './kit.js';
 import { adaArab } from './arab.js';
-import { PRA, TOPIK, T, SOALAN, buat, bertulis } from './isi.js';
+import { PRA, TOPIK, T, SOALAN, buat, bertulis, selepasAsas } from './isi.js';
 import { jejak } from './jejak.js';
 import { TAHAP, analisis, dipelajari } from './prestasi.js';
 import { MATA, terbaik, berturut, tarikhPendek } from './skor.js';
@@ -46,7 +46,7 @@ function laluan() {
   ${u ? `<section class="kad ulangk"><div><h3>${u} jenis soalan yang salah menunggu anda</h3><p class="pudar">Cuba lagi. Perkataan lain, cara yang sama.</p></div><a class="btn" href="#ulang">Ulang</a></section>` : ''}
   ${tahu.length ? `<section class="kad"><div><h3>Latihan daripada yang sudah dipelajari</h3><p class="pudar">Soalan bercampur daripada ${tahu.length} topik anda. Yang selalu silap keluar lebih kerap.</p></div>${lemah.length ? `<p><b>Kena banyak dilatih:</b> ${lemah.map(z => z.t.n).join('; ')}.</p>` : ''}<div class="baris"><a class="btn utama" href="#campur">${separuh('#campur') ? 'Sambung latihan campuran' : 'Mula latihan campuran'}</a><a class="btn" href="#prestasi">Lihat prestasi</a></div></section>` : ''}
   ${P.map(p => { const L = peringkat(p); return `<section class="per"><div class="baris antara"><h2>${PERINGKAT[p][0]}</h2><span class="pudar">${L.filter(t => siapT(p, t)).length} / ${L.length} siap</span></div><p class="pudar">${PERINGKAT[p][1]}</p>
-  <ul class="senarai">${L.map((t, i) => { const s = siapT(p, t), g = p ? betulT(t.id) : 0; return `<li><a href="#${p ? 'topik' : 'belajar'}-${t.id}">${lubang(g, s, p ? 0 : i + 1)}<span><b>${t.n}</b><span class="pudar">${t.apa}</span><span class="status">${s ? 'Siap' : p && rekod(t.id).length ? `${g} betul daripada ${rekod(t.id).length}` : p && dahBelajar(t.id) ? 'Sudah belajar. Cuba latihan' : ''}</span></span></a></li>`; }).join('')}</ul></section>`; }).join('')}
+  <ul class="senarai">${L.map((t, i) => { const s = siapT(p, t), g = p ? betulT(t.id) : 0; return `<li><a href="#${p || s ? 'topik' : 'belajar'}-${t.id}">${lubang(g, s, p ? 0 : i + 1)}<span><b>${t.n}</b><span class="pudar">${t.apa}</span><span class="status">${s ? 'Siap' : p && rekod(t.id).length ? `${g} betul daripada ${rekod(t.id).length}` : p && dahBelajar(t.id) ? 'Sudah belajar. Cuba latihan' : ''}</span></span></a></li>`; }).join('')}</ul></section>`; }).join('')}
   <p class="pudar">Setiap jawapan betul, sebiji guli masuk lubang. 8 daripada 10 betul, topik itu siap.</p>
   <section class="kad"><h2>Hafal dan baca</h2><ul class="ringkas"><li><a href="#kamus"><span class="dua"><b>Hafal kosa kata</b><span class="pudar">14 tema, 10 perkataan sehari</span></span></a></li><li><a href="#baca"><span class="dua"><b>Petikan dan contoh karangan</b><span class="pudar">Tekan satu ayat untuk melihat maksudnya</span></span></a></li></ul></section>
   <details class="kad" id="tetapan"><summary>Sasaran dan tarikh peperiksaan</summary><div class="tetap"><div class="lab"><span id="ls">Sasaran</span><div class="pilih" role="group" aria-labelledby="ls">${['Lulus', 'Kredit', 'A'].map((n, i) => `<button data-sasar="${i + 1}" aria-pressed="${D.sasar === i + 1}">${n}</button>`).join('')}</div></div><label>Tarikh kertas Bahasa Arab<input type="date" id="tarikh" value="${D.tarikh}"></label></div><p class="pudar kecil">Sasaran menentukan topik yang dipaparkan.</p></details>
@@ -77,8 +77,8 @@ function belajar(id) {
     }; });
   };
   const tamat = () => {
-    D.blj[id] = 1; delete D.kad[id]; delete D.bila[id]; simpan(); const lagi = PRA[PRA.findIndex(q => q.id === id) + 1];
-    lukis(`<section class="papan tamat">${lubang(0, true)}<h1>Siap: ${t.n}</h1><p>${asas ? (lagi ? `Seterusnya: ${lagi.n}. ${lagi.apa}.` : 'Semua asas sudah siap. Sekarang masuk topik pertama.') : 'Anda sudah faham ideanya. Sekarang cuba 3 soalan mudah, petunjuknya disediakan.'}</p><div class="baris"><a class="btn kuning" href="#${asas ? (lagi ? 'belajar-' + lagi.id : 'topik-' + TOPIK[0].id) : 'cuba-' + id}">${asas ? (lagi ? 'Pelajaran seterusnya' : `Buka ${TOPIK[0].n}`) : 'Cuba 3 soalan'}</a><a class="btn jernih" data-balik href="#laluan">Laman utama</a></div></section>
+    D.blj[id] = 1; delete D.kad[id]; delete D.bila[id]; simpan(); const lagi = selepasAsas(id);
+    lukis(`<section class="papan tamat">${lubang(0, true)}<h1>Siap: ${t.n}</h1><p>${lagi ? `Kukuhkan dengan 5 soalan pendek. ${lagi.d}` : 'Anda sudah faham ideanya. Sekarang cuba 3 soalan mudah, petunjuknya disediakan.'}</p><div class="baris">${lagi ? `<a class="btn kuning" href="#latih-${id}">Buat 5 soalan</a><a class="btn jernih" href="${lagi.h}">${lagi.b}</a>` : `<a class="btn kuning" href="#cuba-${id}">Cuba 3 soalan</a>`}<a class="btn jernih" data-balik href="#laluan">Laman utama</a></div></section>
     <section class="kad"><h2>Perkataan baharu</h2>${daftar(t.kamus)}</section>
     <details class="kad"${asas ? ' open' : ''}><summary>Nota kaki untuk diingat</summary>${barisNota(t.nota)}</details>`);
   };
@@ -89,18 +89,18 @@ function belajar(id) {
 const DI = { a1: 'memilih atau membetulkan perkataan', a2: 'membina ayat', a3: 'memberi contoh wazan', d: 'mengeluarkan perkataan daripada petikan' };
 const kerap = t => { if (t.tetap) return `Dalam setiap kertas: ${t.tetap}.`; const L = Object.entries(t.kira).map(([k, n]) => `${n} kali ${DI[k]}`), n = Object.values(t.kira).reduce((a, b) => a + b, 0); return `Dalam 17 kertas percubaan negeri 2026 yang disemak, topik ini keluar ${n} kali${L.length > 1 ? `: ${L.slice(0, -1).join(', ')} dan ${L.at(-1)}` : `, ${L[0].replace(/^\d+ kali /, 'dalam soalan ')}`}.`; };
 function topik(id) {
-  const t = T[id]; if (!t?.kira) return PR[id] ? belajar(id) : laluan(); const b = dahBelajar(id), r = rekod(id), siap = kuasai(id), tls = SOALAN.find(g => g.t === id && bertulis(g)), bahan = bahanTopik(id);
+  const t = T[id]; if (!t) return laluan(); const asas = !!PR[id], b = dahBelajar(id), r = rekod(id), siap = kuasai(id), tls = SOALAN.find(g => g.t === id && bertulis(g)), bahan = bahanTopik(id);
   const sambung = h => { const s = separuh(`#${h}-${id}`); return s && `Sambung di soalan ${s.i + 1} daripada ${s.jumlah}`; };
-  const L = [['belajar', 'Belajar', D.kad[id] ? `Sambung di kad ${D.kad[id] + 1} daripada ${t.kad.length}` : `${t.kad.length} kad pendek, mula dari kosong`, b], ['cuba', 'Cuba dengan bantuan', sambung('cuba') || '3 soalan mudah, petunjuknya terus dibuka', b && r.length > 0], ['latih', 'Latihan', sambung('latih') || (siap ? 'Topik ini sudah siap. Boleh diulang bila-bila masa' : r.length ? `${betulT(id)} betul daripada ${r.length} jawapan terakhir` : '8 soalan, semakin lama semakin susah'), siap], ...(tls ? [['tulis', 'Tulis sendiri', D.draf[id]?.d?.teks ? 'Sambung tulisan anda' : D.tulis[id] ? `${D.tulis[id]} kali sudah menulis` : 'Tulis, bandingkan dengan contoh, kemudian tanda sendiri', D.tulis[id] > 0]] : [])], kini = L.findIndex(z => !z[3]);
-  lukis(`${balikKe('#laluan', 'Laman utama')}<div class="tajuk">${lubang(betulT(id), siap)}<div><p class="ar nama-ar" lang="ar" dir="rtl">${t.ar}</p><h1>${t.n}</h1><p class="pudar">${t.apa}</p></div></div>
+  const L = [['belajar', 'Belajar', D.kad[id] ? `Sambung di kad ${D.kad[id] + 1} daripada ${t.kad.length}` : `${t.kad.length} kad pendek, mula dari kosong`, b], ...(asas ? [] : [['cuba', 'Cuba dengan bantuan', sambung('cuba') || '3 soalan mudah, petunjuknya terus dibuka', b && r.length > 0]]), ['latih', 'Latihan', sambung('latih') || (siap ? 'Topik ini sudah siap. Boleh diulang bila-bila masa' : r.length ? `${betulT(id)} betul daripada ${r.length} jawapan terakhir` : asas ? '5 soalan pendek' : '8 soalan, semakin lama semakin susah'), siap], ...(tls ? [['tulis', 'Tulis sendiri', D.draf[id]?.d?.teks ? 'Sambung tulisan anda' : D.tulis[id] ? `${D.tulis[id]} kali sudah menulis` : 'Tulis, bandingkan dengan contoh, kemudian tanda sendiri', D.tulis[id] > 0]] : [])], kini = L.findIndex(z => !z[3]);
+  lukis(`${balikKe('#laluan', 'Laman utama')}<div class="tajuk">${lubang(betulT(id), asas ? b : siap, asas ? PRA.indexOf(t) + 1 : 0)}<div><p class="ar nama-ar" lang="ar" dir="rtl">${t.ar}</p><h1>${t.n}</h1><p class="pudar">${t.apa}</p></div></div>
   <ol class="tangga">${L.map(([h, n, d, s], i) => `<li class="${i === kini ? 'kini' : ''}"><a href="#${h}-${id}"><span class="no">${s ? TANDA : i + 1}</span><span><b>${n}</b><span>${d}${s ? '<span class="sr">. Siap</span>' : ''}</span></span></a></li>`).join('')}</ol>
   <section class="kad" id="ct"></section>
-  <section class="kad"><h2>Nota ringkas</h2><ul class="kunci">${t.kunci.map(k => `<li>${k}</li>`).join('')}</ul><p class="jerat"><b>Awas.</b> ${t.jerat}</p><h3>Corak ayat</h3><ul class="corak">${t.corak.map(([h, n]) => `<li>${h}<span>${n}</span></li>`).join('')}</ul></section>
+  <section class="kad"><h2>Nota ringkas</h2><ul class="kunci">${t.kunci.map(k => `<li>${k}</li>`).join('')}</ul><p class="jerat"><b>Awas.</b> ${t.jerat}</p>${t.corak ? `<h3>Corak ayat</h3><ul class="corak">${t.corak.map(([h, n]) => `<li>${h}<span>${n}</span></li>`).join('')}</ul>` : ''}</section>
   ${bahan ? `<details class="kad"><summary>${bahan[0]}</summary><ul class="ringkas">${bahan[1].map(([h, n, k]) => `<li><a href="${h}"><span>${n}</span>${k ? `<span class="pudar">${k}</span>` : ''}</a></li>`).join('')}</ul></details>` : ''}
   ${id === 'sinonim' ? '<section class="kad"><h2>Hafal kosa kata</h2><p>Lebih banyak perkataan yang anda tahu, lebih mudah topik ini.</p><div><a class="btn" href="#kamus">Pilih tema</a></div></section>' : ''}
   <details class="kad"><summary>Nota kaki: ${t.nota.length} hukum dengan contoh</summary>${barisNota(t.nota)}</details>
   <details class="kad"><summary>Perkataan dalam topik ini</summary>${daftar(t.kamus)}</details>
-  <p class="pudar kecil">${kerap(t)}</p>`);
+  ${asas ? '' : `<p class="pudar kecil">${kerap(t)}</p>`}`);
   const G = SOALAN.filter(g => g.t === id && !bertulis(g)), d = Math.min(...G.map(g => g.d)), M = G.filter(g => g.d === d);
   const contoh = () => { seed(benihBaru()); const z = buat(M[Math.floor(rnd() * M.length)]);
     $('#ct').innerHTML = `<h2>Contoh soalan</h2>${z.f}<div class="soal">${z.q}</div>${susah(z.q)}${CARA}<div><button class="btn" id="cl">Contoh lain</button></div>`;

@@ -1,7 +1,7 @@
 // Latihan: satu soalan satu masa, dengan petunjuk, Tunjuk cara, nota kaki dan maksud ayat.
 import { seed } from './kit.js';
 import { belah, kemas, banding } from './arab.js';
-import { SOALAN, GEN, T, buat, nilai, bertulis } from './isi.js';
+import { SOALAN, GEN, T, buat, nilai, bertulis, selepasAsas } from './isi.js';
 import { cara } from './cara.js';
 import { borang, teks, LAPOR } from './cadangan.js';
 import { campuran } from './prestasi.js';
@@ -58,9 +58,9 @@ function latih(tajuk, balik, ambil, jumlah, { ulang, bantu, x } = {}) {
   const jawab = p => { const ok = nilai(z, p); S.betul += ok; S.sendiri += ok && !S.dibantu; tandaHari(D.skor, kini()); if (!S.dibantu || (!ok && !bantu)) catat(g.id, ok, ulang); S.akhir = ok && !S.dibantu; S.dijawab = p; jaga(); tunjuk(); $('#nx').focus({ preventScroll: true }); $('.maklum').scrollIntoView({ block: 'nearest' }); };
   const tamat = () => {
     delete D.sesi[alamat]; if (!bantu) masukSkor(D.skor, { id: `l:${kini()}`, j: 'latih', n: tajuk, b: S.sendiri, m: jumlah, bila: kini() }); simpan();
-    const betul = S.betul, n = tunggu().length, id = balik.split('-')[1], kuat = betul >= jumlah * .7, adaTulis = id && SOALAN.some(q => q.t === id && bertulis(q));
+    const betul = S.betul, n = tunggu().length, id = balik.split('-')[1], kuat = betul >= jumlah * .7, adaTulis = id && SOALAN.some(q => q.t === id && bertulis(q)), lanjut = selepasAsas(id);
     const kata = bantu ? (kuat ? 'Bagus. Sekarang cuba tanpa bantuan.' : 'Tidak mengapa, itu biasa. Baca pelajaran sekali lagi, kemudian cuba semula.') : betul === jumlah ? 'Semua betul.' : kuat ? 'Bagus. Betulkan yang salah, kemudian teruskan.' : 'Belum kuat lagi, dan itu biasa. Baca pelajaran semula, kemudian cuba lagi.';
-    const B = [...(id && !kuat ? [['#belajar-' + id, 'Baca pelajaran']] : []), ...(id && bantu ? [['#latih-' + id, 'Buat 8 soalan']] : []), ...(adaTulis && kuat && !bantu ? [['#tulis-' + id, 'Tulis sendiri']] : []), ...(n && !bantu ? [['#ulang', 'Ulang yang salah']] : []), ['#prestasi', 'Lihat prestasi'], ['#laluan', 'Laman utama']].filter(z => z[0] !== location.hash);
+    const B = [...(id && !kuat ? [['#belajar-' + id, 'Baca pelajaran']] : []), ...(id && bantu ? [['#latih-' + id, 'Buat 8 soalan']] : []), ...(adaTulis && kuat && !bantu ? [['#tulis-' + id, 'Tulis sendiri']] : []), ...(lanjut ? [[lanjut.h, lanjut.b]] : []), ...(n && !bantu ? [['#ulang', 'Ulang yang salah']] : []), ...(lanjut ? [] : [['#prestasi', 'Lihat prestasi']]), ['#laluan', 'Laman utama']].filter(z => z[0] !== location.hash);
     lukis(`<section class="papan tamat"><h1>${tajuk}</h1><p class="skor">${betul} / ${jumlah}</p><p>${kata}</p>${!bantu && S.sendiri < betul ? `<p>${S.sendiri} dijawab tanpa bantuan. Itu yang masuk ke tab Skor.</p>` : ''}<div class="baris">${B.map(([h, t], i) => `<a class="btn ${i ? 'jernih' : 'kuning'}" ${h === '#laluan' ? 'data-balik' : ''} href="${h}">${t}</a>`).join('')}<button class="btn jernih" id="lg">Buat lagi</button></div></section>`); $('#lg').onclick = () => { U.pandu(); atasSkrin(); };
   };
   if (ada) { bina(); tunjuk(); } else soal();
@@ -71,14 +71,14 @@ export function cubaTopik(id) {
   latih(t.n, '#topik-' + id, S => GEN[S.x.L[S.i % S.x.L.length]], 3, { bantu: true, x: { L: acak(G.filter(g => g.d === d)).map(g => g.id) } });
 }
 export function latihTopik(id) {
-  const t = T[id]; if (!t?.kira) return U.laluan(); const G = jenisTopik(id);
+  const t = T[id], G = jenisTopik(id); if (!G.length) return U.laluan();
   latih(t.n, '#topik-' + id, S => {
     const x = S.x; if (S.i) { if (S.akhir) { if (++x.run >= 2) { x.d = Math.min(3, x.d + 1); x.run = 0; } } else { x.d = Math.max(1, x.d - 1); x.run = 0; } }
     const d = x.d; let P = G.filter(g => g.d === d); for (let k = 1; !P.length && k < 3; k++) P = G.filter(g => Math.abs(g.d - d) === k);
     // Jenis yang sudah keluar ditangguhkan, supaya lapan soalan tidak berulang bentuk yang sama.
     x.guna ||= {}; const sedikit = Math.min(...(P.filter(g => g.id !== S.id).length ? P.filter(g => g.id !== S.id) : G.filter(g => g.id !== S.id)).map(g => x.guna[g.id] || 0)), Q = (P.filter(g => g.id !== S.id).length ? P : G).filter(g => g.id !== S.id && (x.guna[g.id] || 0) === sedikit);
     const g = Q[Math.floor(Math.random() * Q.length)] || G[0]; x.guna[g.id] = (x.guna[g.id] || 0) + 1; return g;
-  }, 8, { x: { d: 1, run: 0, guna: {} } });
+  }, t.kira ? 8 : 5, { x: { d: 1, run: 0, guna: {} } });
 }
 // Senarai soalan dipilih pada mula latihan. Kalau belum ada jawapan, pilih semula ikut keadaan terkini.
 const senaraiSesi = (h, pilih) => { if (!separuh(h)) delete D.sesi[h]; return D.sesi[h]?.x.L || pilih(); };
